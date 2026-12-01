@@ -1,0 +1,349 @@
+<!-- ==================== EJERCICIO 3 ==================== -->
+<section class="parcial-ej">
+  <div class="parcial-ej-cab">
+    <h2>Ejercicio 3</h2>
+    <span class="parcial-pts">18 puntos</span>
+    <span class="parcial-tema">Unidad 1 &middot; Probabilidad total y Bayes</span>
+  </div>
+
+  <p>
+    Un sistema procesa cada archivo por una sola ruta, A o B. Se rechaza el 2&nbsp;% de los archivos
+    de la ruta A y el 8&nbsp;% de los de la ruta B. En el conjunto de todos los archivos procesados, el
+    4,4&nbsp;% fue rechazado.
+  </p>
+
+  <ol class="parcial-incisos">
+    <li>
+      Plantee una ecuación y determine qué proporción de los archivos se procesó por cada ruta.
+      Identifique el teorema utilizado.
+    </li>
+    <li>
+      De los archivos rechazados se elige uno al azar. Calcule la probabilidad de que provenga de B y
+      compárela con la proporción de todos los archivos que pasa por esa ruta.
+    </li>
+    <li>Enuncie y demuestre el teorema de la probabilidad total para una partición finita.</li>
+  </ol>
+
+  <div class="parcial-extras">
+    <details class="parcial-desp pd-resultados">
+      <summary>
+        <span class="pd-icono">&#10003;</span>
+        <span class="pd-txt"><b>Resultados</b><small>Lo que va en la hoja, inciso por inciso</small></span>
+      </summary>
+      <div class="pd-cuerpo">
+        <span class="paso">a)</span>
+        <p>Eventos:</p>
+        <ul>
+          <li>\(A\): el archivo se procesó por la ruta A. \(B\): el archivo se procesó por la ruta B.</li>
+          <li>\(R\): el archivo fue rechazado. \(R'\): el archivo no fue rechazado.</li>
+        </ul>
+        <p>Datos: \(P(R \mid A) = 0{,}02\) &middot; \(P(R \mid B) = 0{,}08\) &middot; \(P(R) = 0{,}044\)</p>
+        <p>
+          Cada archivo va por una sola ruta y siempre por alguna, así que \(\{A, B\}\) es una partición
+          del espacio muestral. Sea \(p = P(A)\); entonces \(P(B) = 1 - p\).
+        </p>
+        <p>Por el teorema de la probabilidad total:</p>
+        <p>\[ P(R) = P(A) \cdot P(R \mid A) + P(B) \cdot P(R \mid B) \]</p>
+        <p>\[ 0{,}044 = p \cdot 0{,}02 + (1 - p) \cdot 0{,}08 \]</p>
+        <p>\[ 0{,}044 = 0{,}02\,p + 0{,}08 - 0{,}08\,p \]</p>
+        <p>\[ 0{,}044 = 0{,}08 - 0{,}06\,p \]</p>
+        <p>\[ 0{,}06\,p = 0{,}08 - 0{,}044 = 0{,}036 \]</p>
+        <p>\[ p = \frac{0{,}036}{0{,}06} = 0{,}6 \]</p>
+        <p>\[ P(A) = 0{,}6 \qquad P(B) = 1 - 0{,}6 = 0{,}4 \]</p>
+        <p>Verificación: \(0{,}6 \cdot 0{,}02 + 0{,}4 \cdot 0{,}08 = 0{,}012 + 0{,}032 = 0{,}044\).</p>
+        <p><strong>Rta.:</strong> El 60&nbsp;% de los archivos se procesó por la ruta A y el 40&nbsp;% por la ruta B. Se usó el teorema de la probabilidad total.</p>
+
+        <span class="paso">b)</span>
+        <p>Por el teorema de Bayes:</p>
+        <p>\[ P(B \mid R) = \frac{P(B) \cdot P(R \mid B)}{P(A) \cdot P(R \mid A) + P(B) \cdot P(R \mid B)} = \frac{0{,}4 \cdot 0{,}08}{0{,}044} = \frac{0{,}032}{0{,}044} = \frac{8}{11} = 0{,}7273 \]</p>
+        <p>Comparación: \(P(B \mid R) = 0{,}7273 &gt; P(B) = 0{,}4\).</p>
+        <p><strong>Rta.:</strong> Un archivo rechazado proviene de B con probabilidad 8/11 &asymp; 0,7273 (72,73&nbsp;%). Es mucho más que el 40&nbsp;% de todos los archivos que pasa por B: entre los rechazados, la ruta B está sobrerrepresentada porque rechaza 4 veces más que la A (8&nbsp;% contra 2&nbsp;%).</p>
+
+        <span class="paso">c)</span>
+        <p>
+          <strong>Partición.</strong> Los eventos \(B_1, B_2, \dots, B_k\) forman una partición del espacio
+          muestral \(S\) si son mutuamente excluyentes de a dos (\(B_i \cap B_j = \varnothing\) si
+          \(i \neq j\)) y su unión es todo el espacio muestral: \(B_1 \cup B_2 \cup \dots \cup B_k = S\).
+        </p>
+        <p><strong>Teorema.</strong> Si \(B_1, B_2, \dots, B_k\) forman una partición del espacio muestral \(S\), con \(P(B_i) \neq 0\), entonces para cualquier evento \(A\) de \(S\):</p>
+        <p>\[ P(A) = \sum_{i=1}^{k} P(B_i) \cdot P(A \mid B_i) \]</p>
+        <p><strong>Demostración.</strong></p>
+        <p>1) \(A\) está dentro de \(S\), así que \(A = A \cap S\); y como la partición cubre todo, \(S = B_1 \cup \dots \cup B_k\):</p>
+        <p>\[ A = A \cap (B_1 \cup B_2 \cup \dots \cup B_k) \]</p>
+        <p>2) Por la propiedad distributiva de la intersección respecto de la unión:</p>
+        <p>\[ A = (B_1 \cap A) \cup (B_2 \cap A) \cup \dots \cup (B_k \cap A) \]</p>
+        <p>3) Los \(B_i\) son mutuamente excluyentes, así que los pedazos \(B_i \cap A\) también (no tienen elementos en común). Por el axioma de aditividad (A3):</p>
+        <p>\[ P(A) = P(B_1 \cap A) + P(B_2 \cap A) + \dots + P(B_k \cap A) = \sum_{i=1}^{k} P(B_i \cap A) \]</p>
+        <p>4) Por la regla multiplicativa, \(P(B_i \cap A) = P(B_i) \cdot P(A \mid B_i)\). Reemplazando:</p>
+        <p>\[ P(A) = \sum_{i=1}^{k} P(B_i) \cdot P(A \mid B_i) \qquad \blacksquare \]</p>
+        <p>En este ejercicio: \(B_1\) = ruta A, \(B_2\) = ruta B (\(k = 2\)) y el evento es \(R\) (inciso a).</p>
+      </div>
+    </details>
+
+    <details class="parcial-desp pd-explicacion">
+      <summary>
+        <span class="pd-icono">&#9998;</span>
+        <span class="pd-txt"><b>Explicación detallada</b><small>Tema, desarme del enunciado, resolución paso a paso y comparación con la guía</small></span>
+      </summary>
+      <div class="pd-cuerpo">
+
+        <h4>¿De qué tema es?</h4>
+        <p>
+          Probabilidad total (a y c), Bayes (b) y la definición de partición (c). Teoría: Unidad 1 &middot;
+          Teoría, sección 2: Operaciones con eventos y diagramas de Venn (el recuadro &ldquo;Partición del
+          espacio muestral&rdquo;); sección 9: Teorema de probabilidad total; sección 10: Teorema de Bayes.
+        </p>
+
+        <h4>Desarme del enunciado</h4>
+        <div class="tabla-wrap">
+          <table class="t full">
+            <tr><th>Frase del enunciado</th><th>Qué significa</th><th>La cuenta</th><th>A dónde va</th></tr>
+            <tr><td>&ldquo;por una sola ruta, A o B&rdquo;</td><td>no se pisan y no queda nada afuera: partición</td><td>\(P(A) = p\); \(P(B) = 1 - p\)</td><td>primer nivel del árbol (lo que falta)</td></tr>
+            <tr><td>&ldquo;Se rechaza el 2&nbsp;% de los archivos de la ruta A&rdquo;</td><td>&ldquo;de los de A&rdquo; = dado \(A\)</td><td>\(P(R \mid A) = 0{,}02\); \(P(R' \mid A) = 0{,}98\)</td><td>ramas de \(A\)</td></tr>
+            <tr><td>&ldquo;y el 8&nbsp;% de los de la ruta B&rdquo;</td><td>&ldquo;de los de B&rdquo; = dado \(B\)</td><td>\(P(R \mid B) = 0{,}08\); \(P(R' \mid B) = 0{,}92\)</td><td>ramas de \(B\)</td></tr>
+            <tr><td>&ldquo;En el conjunto de todos los archivos, el 4,4&nbsp;% fue rechazado&rdquo;</td><td>sin condición, por cualquier ruta</td><td>\(P(R) = 0{,}044\)</td><td>a: el total, que esta vez es dato</td></tr>
+            <tr><td>&ldquo;<strong>De los rechazados</strong>&hellip; que provenga de B&rdquo;</td><td>se sabe \(R\), se pregunta \(B\)</td><td>\(P(B \mid R)\)</td><td>b, Bayes</td></tr>
+            <tr><td>&ldquo;la proporción de todos los archivos que pasa por esa ruta&rdquo;</td><td>sin condición</td><td>\(P(B)\)</td><td>b, para comparar</td></tr>
+          </table>
+        </div>
+
+        <span class="paso">Inciso a &mdash; La probabilidad total al revés</span>
+        <p>
+          En los ejercicios de siempre (motores, urnas, filtro antispam) te dan cuánto pesa cada origen
+          (\(P(A)\), \(P(B)\)) y lo que pasa dentro de cada uno (\(P(R \mid A)\), \(P(R \mid B)\)), y
+          pedís el total \(P(R)\). Acá es <strong>al revés</strong>: el total es dato (4,4&nbsp;%) y lo que
+          falta es el peso de cada ruta. La fórmula es la misma; lo único que cambia es dónde está la
+          incógnita. Por eso se le pone nombre al peso que falta, \(p = P(A)\), y se arma la ecuación.
+          El árbol se arma igual que siempre, en cuatro pasos.
+        </p>
+
+        <p><strong>Paso 1 &mdash; Primer nivel: por qué ruta va el archivo.</strong>
+          Desde el punto de partida salen \(A\) y \(B\). No se sabe cuánto vale cada una, así que la de
+          \(A\) lleva \(p\) y la de \(B\), por complemento, \(1 - p\): las ramas que salen de un mismo
+          punto suman 1, porque todo archivo va por una ruta o por la otra.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej3-n1">
+          <svg viewBox="0 0 660 230" role="img" aria-label="Paso 1: el primer nivel del árbol: ruta A con probabilidad p y ruta B con 1 − p" style="max-width:100%;height:auto">
+  <text class="rotulo" x="190" y="18" text-anchor="middle">Ruta</text>
+  <circle class="punto" cx="30" cy="125.0" r="4"/>
+  <line class="eje" x1="34" y1="125.0" x2="174" y2="79.0"/>
+  <text class="rotulo" x="104.0" y="94.0" text-anchor="middle">p</text>
+  <text class="valor" x="184" y="84.0">A</text>
+  <line class="eje" x1="34" y1="125.0" x2="174" y2="171.0"/>
+  <text class="rotulo" x="104.0" y="166.0" text-anchor="middle">1 − p</text>
+  <text class="valor" x="184" y="176.0">B</text>
+</svg>
+        </div>
+
+        <p><strong>Paso 2 &mdash; Segundo nivel: si lo rechazan o no.</strong>
+          De cada ruta salen \(R\) y \(R'\). Son condicionales: en cada rama ya se sabe por qué ruta fue.
+        </p>
+        <ul>
+          <li>De \(A\): \(R\) con 0,02 (&ldquo;se rechaza el 2&nbsp;% de los de la ruta A&rdquo;) y \(R'\) con \(1 - 0{,}02 = 0{,}98\).</li>
+          <li>De \(B\): \(R\) con 0,08 (&ldquo;el 8&nbsp;% de los de la ruta B&rdquo;) y \(R'\) con \(1 - 0{,}08 = 0{,}92\).</li>
+        </ul>
+        <div class="pd-grafico" data-g="f1125-ej3-n2">
+          <svg viewBox="0 0 660 230" role="img" aria-label="Paso 2: el árbol con el segundo nivel: de A salen rechazado R con 0,02 y no rechazado R' con 0,98; de B salen R con 0,08 y R' con 0,92" style="max-width:100%;height:auto">
+  <text class="rotulo" x="190" y="18" text-anchor="middle">Ruta</text>
+  <text class="rotulo" x="350" y="18" text-anchor="middle">Resultado</text>
+  <circle class="punto" cx="30" cy="125.0" r="4"/>
+  <line class="eje" x1="34" y1="125.0" x2="174" y2="79.0"/>
+  <text class="rotulo" x="104.0" y="94.0" text-anchor="middle">p</text>
+  <text class="valor" x="184" y="84.0">A</text>
+  <line class="eje" x1="204" y1="79.0" x2="334" y2="56.0"/>
+  <text class="rotulo" x="269.0" y="61.5" text-anchor="middle">0,02</text>
+  <text class="valor" x="344" y="61.0">R</text>
+  <line class="eje" x1="204" y1="79.0" x2="334" y2="102.0"/>
+  <text class="rotulo" x="269.0" y="106.5" text-anchor="middle">0,98</text>
+  <text class="valor" x="344" y="107.0">R'</text>
+  <line class="eje" x1="34" y1="125.0" x2="174" y2="171.0"/>
+  <text class="rotulo" x="104.0" y="166.0" text-anchor="middle">1 − p</text>
+  <text class="valor" x="184" y="176.0">B</text>
+  <line class="eje" x1="204" y1="171.0" x2="334" y2="148.0"/>
+  <text class="rotulo" x="269.0" y="153.5" text-anchor="middle">0,08</text>
+  <text class="valor" x="344" y="153.0">R</text>
+  <line class="eje" x1="204" y1="171.0" x2="334" y2="194.0"/>
+  <text class="rotulo" x="269.0" y="198.5" text-anchor="middle">0,92</text>
+  <text class="valor" x="344" y="199.0">R'</text>
+</svg>
+        </div>
+
+        <p><strong>Paso 3 &mdash; El producto de cada camino, con \(p\).</strong>
+          Cada camino se multiplica (regla multiplicativa, \(P(A \cap R) = P(A) \cdot P(R \mid A)\)),
+          aunque todavía tenga la letra \(p\). \(R\) se puede alcanzar por dos caminos (en negrita):
+          rechazado en A (\(0{,}02p\)) o rechazado en B (\(0{,}08(1 - p)\)). Sumarlos es la probabilidad
+          total de \(R\), y el enunciado dice cuánto da: 0,044. Esa es la ecuación.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej3-n3">
+          <svg viewBox="0 0 660 250" role="img" aria-label="Paso 3: el producto de cada camino en función de p: 0,02p; 0,98p; 0,08(1 − p) y 0,92(1 − p); los que terminan en R suman 0,044" style="max-width:100%;height:auto">
+  <text class="rotulo" x="190" y="18" text-anchor="middle">Ruta</text>
+  <text class="rotulo" x="350" y="18" text-anchor="middle">Resultado</text>
+  <text class="rotulo" x="392" y="18" text-anchor="start">Producto de las ramas</text>
+  <circle class="punto" cx="30" cy="125.0" r="4"/>
+  <line class="eje" x1="34" y1="125.0" x2="174" y2="79.0"/>
+  <text class="rotulo" x="104.0" y="94.0" text-anchor="middle">p</text>
+  <text class="valor" x="184" y="84.0">A</text>
+  <line class="eje" x1="204" y1="79.0" x2="334" y2="56.0"/>
+  <text class="rotulo" x="269.0" y="61.5" text-anchor="middle">0,02</text>
+  <text class="valor" x="344" y="61.0">R</text>
+  <text class="valor" x="392" y="61.0">P(A∩R) = p · 0,02 = 0,02p</text>
+  <line class="eje" x1="204" y1="79.0" x2="334" y2="102.0"/>
+  <text class="rotulo" x="269.0" y="106.5" text-anchor="middle">0,98</text>
+  <text class="valor" x="344" y="107.0">R'</text>
+  <text class="rotulo" x="392" y="107.0">P(A∩R') = p · 0,98 = 0,98p</text>
+  <line class="eje" x1="34" y1="125.0" x2="174" y2="171.0"/>
+  <text class="rotulo" x="104.0" y="166.0" text-anchor="middle">1 − p</text>
+  <text class="valor" x="184" y="176.0">B</text>
+  <line class="eje" x1="204" y1="171.0" x2="334" y2="148.0"/>
+  <text class="rotulo" x="269.0" y="153.5" text-anchor="middle">0,08</text>
+  <text class="valor" x="344" y="153.0">R</text>
+  <text class="valor" x="392" y="153.0">P(B∩R) = (1 − p) · 0,08 = 0,08(1 − p)</text>
+  <line class="eje" x1="204" y1="171.0" x2="334" y2="194.0"/>
+  <text class="rotulo" x="269.0" y="198.5" text-anchor="middle">0,92</text>
+  <text class="valor" x="344" y="199.0">R'</text>
+  <text class="rotulo" x="392" y="199.0">P(B∩R') = (1 − p) · 0,92 = 0,92(1 − p)</text>
+  <text class="rotulo" x="392" y="228.0">terminan en R: 0,02p + 0,08(1 − p) = 0,044</text>
+</svg>
+        </div>
+
+        <p><strong>Despeje, renglón por renglón.</strong></p>
+        <ul>
+          <li>\(0{,}044 = 0{,}02\,p + 0{,}08 \cdot (1 - p)\): la ecuación del paso 3.</li>
+          <li>\(0{,}044 = 0{,}02\,p + 0{,}08 - 0{,}08\,p\): distributiva, el 0,08 multiplica al 1 y a la \(p\).</li>
+          <li>\(0{,}044 = 0{,}08 - 0{,}06\,p\): se juntan los términos con \(p\): \(0{,}02 - 0{,}08 = -0{,}06\).</li>
+          <li>\(0{,}06\,p = 0{,}08 - 0{,}044 = 0{,}036\): el \(-0{,}06\,p\) pasa sumando a la izquierda y el 0,044 restando a la derecha.</li>
+          <li>\(p = 0{,}036 / 0{,}06 = 0{,}6\): el 0,06 que multiplica pasa dividiendo.</li>
+        </ul>
+        <p>
+          Antes de seguir, control: \(p\) tiene que dar entre 0 y 1 (es una probabilidad). Si da negativa o
+          mayor que 1, hay un error de cuentas.
+        </p>
+        <p>
+          Una forma de ver que tiene sentido: el 4,4&nbsp;% total es un <strong>promedio</strong> entre el
+          2&nbsp;% de A y el 8&nbsp;% de B, pesado por cuántos archivos van por cada ruta. Queda más cerca
+          del 2&nbsp;% que del 8&nbsp;%, así que por A tienen que ir más archivos que por B: 60&nbsp;% contra
+          40&nbsp;%.
+        </p>
+
+        <p><strong>Paso 4 &mdash; El árbol con los valores.</strong>
+          Con \(p = 0{,}6\) y \(1 - p = 0{,}4\) se rehacen los productos. Los dos caminos que terminan en
+          \(R\) suman 0,044, el dato del enunciado: la cuenta cierra. Y los cuatro caminos suman 1.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej3-arbol">
+          <svg viewBox="0 0 660 270" role="img" aria-label="Árbol de probabilidades: ruta A 0,6 y ruta B 0,4; de A salen rechazado 0,02 y no rechazado 0,98; de B, rechazado 0,08 y no rechazado 0,92; a la derecha, el producto de cada camino: 0,012; 0,588; 0,032 y 0,368; los que terminan en R suman 0,044 y los cuatro suman 1" style="max-width:100%;height:auto">
+  <text class="rotulo" x="190" y="18" text-anchor="middle">Ruta</text>
+  <text class="rotulo" x="350" y="18" text-anchor="middle">Resultado</text>
+  <text class="rotulo" x="392" y="18" text-anchor="start">Producto de las ramas</text>
+  <circle class="punto" cx="30" cy="125.0" r="4"/>
+  <line class="eje" x1="34" y1="125.0" x2="174" y2="79.0"/>
+  <text class="rotulo" x="104.0" y="94.0" text-anchor="middle">0,6</text>
+  <text class="valor" x="184" y="84.0">A</text>
+  <line class="eje" x1="204" y1="79.0" x2="334" y2="56.0"/>
+  <text class="rotulo" x="269.0" y="61.5" text-anchor="middle">0,02</text>
+  <text class="valor" x="344" y="61.0">R</text>
+  <text class="valor" x="392" y="61.0">P(A∩R) = 0,6 · 0,02 = 0,012</text>
+  <line class="eje" x1="204" y1="79.0" x2="334" y2="102.0"/>
+  <text class="rotulo" x="269.0" y="106.5" text-anchor="middle">0,98</text>
+  <text class="valor" x="344" y="107.0">R'</text>
+  <text class="rotulo" x="392" y="107.0">P(A∩R') = 0,6 · 0,98 = 0,588</text>
+  <line class="eje" x1="34" y1="125.0" x2="174" y2="171.0"/>
+  <text class="rotulo" x="104.0" y="166.0" text-anchor="middle">0,4</text>
+  <text class="valor" x="184" y="176.0">B</text>
+  <line class="eje" x1="204" y1="171.0" x2="334" y2="148.0"/>
+  <text class="rotulo" x="269.0" y="153.5" text-anchor="middle">0,08</text>
+  <text class="valor" x="344" y="153.0">R</text>
+  <text class="valor" x="392" y="153.0">P(B∩R) = 0,4 · 0,08 = 0,032</text>
+  <line class="eje" x1="204" y1="171.0" x2="334" y2="194.0"/>
+  <text class="rotulo" x="269.0" y="198.5" text-anchor="middle">0,92</text>
+  <text class="valor" x="344" y="199.0">R'</text>
+  <text class="rotulo" x="392" y="199.0">P(B∩R') = 0,4 · 0,92 = 0,368</text>
+  <text class="rotulo" x="392" y="228.0">terminan en R: 0,012 + 0,032 = 0,044</text>
+  <text class="rotulo" x="392" y="248.0">suma: 0,012 + 0,588 + 0,032 + 0,368 = 1</text>
+</svg>
+          <p class="pd-pie">Primer nivel: por qué ruta va el archivo. Segundo nivel: si lo rechazan o no. A la derecha, el producto de cada camino.</p>
+        </div>
+        <div class="caja caja-calc">
+          <span class="caja-tit">En la calculadora</span>
+          <p><code>( 0.08 &minus; 0.044 ) &divide; ( 0.08 &minus; 0.02 ) =</code> da <code>0.6</code>. Es el despeje hecho de una vez: \(p = \dfrac{0{,}08 - 0{,}044}{0{,}08 - 0{,}02}\).</p>
+        </div>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta a</span>
+          <p>\(P(A) = 0{,}6\) y \(P(B) = 0{,}4\), con el teorema de la probabilidad total.</p>
+        </div>
+
+        <span class="paso">Inciso b &mdash; De los rechazados, ¿cuántos vienen de B?</span>
+        <p>
+          Ahora se sabe el resultado (el archivo fue rechazado, \(R\)) y se pregunta por el origen (\(B\)):
+          es la condicional dada vuelta, Bayes. En el árbol: el camino que interesa (\(B \cap R = 0{,}032\))
+          dividido por todos los que terminan en \(R\) (0,044). El denominador ya es dato del enunciado,
+          no hace falta recalcularlo.
+        </p>
+        <p>
+          Con números enteros se ve más fácil. Si se procesan 1000 archivos: 600 van por A y se rechazan
+          \(600 \cdot 0{,}02 = 12\); 400 van por B y se rechazan \(400 \cdot 0{,}08 = 32\). En total hay
+          \(12 + 32 = 44\) rechazados (el 4,4&nbsp;%), y de esos 44, 32 vienen de B: \(32/44 = 8/11\).
+        </p>
+        <p>
+          <strong>La comparación que piden:</strong> de todos los archivos, por B pasa el 40&nbsp;%
+          (\(P(B) = 0{,}4\)); pero de los rechazados, el 72,73&nbsp;% viene de B (\(P(B \mid R)\)). Saber
+          que el archivo fue rechazado hace subir mucho la probabilidad de que sea de B, porque B rechaza
+          4 veces más que A (\(0{,}08/0{,}02 = 4\)). Por eso B, que es minoría entre todos los archivos, es
+          mayoría entre los rechazados.
+        </p>
+        <div class="caja caja-calc">
+          <span class="caja-tit">En la calculadora</span>
+          <p><code>0.4 &times; 0.08 &divide; 0.044 =</code> da <code>0.7272727273</code>.</p>
+        </div>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta b</span>
+          <p>\(P(B \mid R) = 8/11 = 0{,}7273\), contra \(P(B) = 0{,}4\): entre los rechazados, B pesa mucho más que entre todos los archivos.</p>
+        </div>
+
+        <span class="paso">Inciso c &mdash; Enunciado y demostración</span>
+        <p>
+          &ldquo;Enunciar&rdquo; incluye las hipótesis: que los \(B_i\) forman una partición y que
+          \(P(B_i) \neq 0\). Por eso conviene escribir primero la definición de partición: dos condiciones,
+          que los eventos <strong>no se pisen</strong> (mutuamente excluyentes) y que <strong>no dejen nada
+          afuera</strong> (su unión es \(S\)). Es la misma redacción de la Unidad 1 &middot; Teoría, sección 2.
+        </p>
+        <p>
+          La demostración son cuatro pasos. Para acordártela: <strong>partición, distributiva,
+          excluyentes, multiplicativa</strong>.
+        </p>
+        <ul>
+          <li><strong>Paso 1 (partición):</strong> como los \(B_i\) cubren todo \(S\), \(A = A \cap (B_1 \cup \dots \cup B_k)\).</li>
+          <li><strong>Paso 2 (distributiva):</strong> \(A = (B_1 \cap A) \cup \dots \cup (B_k \cap A)\): \(A\) queda partido en un pedazo por cada \(B_i\).</li>
+          <li><strong>Paso 3 (excluyentes):</strong> los pedazos no se pisan, así que la probabilidad de la unión es la suma (axioma A3).</li>
+          <li><strong>Paso 4 (multiplicativa):</strong> cada pedazo vale \(P(B_i \cap A) = P(B_i) \cdot P(A \mid B_i)\), que es lo que queda en la fórmula.</li>
+        </ul>
+        <p>
+          Ojo con las letras: el teorema se escribe con \(B_i\) y \(A\) generales, que no son las rutas A y
+          B del ejercicio. En este ejercicio, \(B_1\) es la ruta A, \(B_2\) la ruta B, y el evento del
+          teorema es \(R\).
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta c</span>
+          <p>La definición de partición, el enunciado y los cuatro pasos de la demostración, como en Resultados, cada uno con su justificación.</p>
+        </div>
+
+        <h4>Parecido en la guía</h4>
+        <p>
+          Unidad 1, Práctica, Guía Probabilidad, Ejercicios 16 a 22 (probabilidad total y Bayes con
+          árbol), y el ejercicio 1 del Final 10/12/2025, que pide la misma demostración y la definición de
+          partición. Lo nuevo de este final es el inciso a: la probabilidad total con el total como dato y
+          un peso como incógnita.
+        </p>
+
+        <div class="caja caja-ojo">
+          <span class="caja-tit">Las trampas de este ejercicio</span>
+          <ul>
+            <li>&ldquo;El 2&nbsp;% de los de la ruta A&rdquo; es \(P(R \mid A) = 0{,}02\), no \(P(A \cap R)\).</li>
+            <li>Promediar 2&nbsp;% y 8&nbsp;% como si las rutas pesaran igual da 5&nbsp;%, no 4,4&nbsp;%: justamente por eso las rutas no pesan igual.</li>
+            <li>En b, comparar 0,7273 con 0,08 (eso es \(P(R \mid B)\)); la comparación pedida es con \(P(B) = 0{,}4\).</li>
+            <li>En c, confundir las letras del teorema (\(B_i\), \(A\)) con las rutas A y B.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>

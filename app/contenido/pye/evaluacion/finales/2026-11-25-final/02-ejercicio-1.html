@@ -1,0 +1,199 @@
+<!-- ==================== EJERCICIO 1 ==================== -->
+<section class="parcial-ej">
+  <div class="parcial-ej-cab">
+    <h2>Ejercicio 1</h2>
+    <span class="parcial-pts">20 puntos</span>
+    <span class="parcial-tema">Unidad 1 &middot; Conteo, definición clásica y axiomas</span>
+  </div>
+
+  <p>
+    Para una revisión de software hay 4 personas del área de Desarrollo, 3 de Pruebas y 2 de
+    Infraestructura. Se forma un equipo de 3 personas distintas y todos los equipos posibles tienen la
+    misma probabilidad de ser elegidos.
+  </p>
+
+  <ol class="parcial-incisos">
+    <li>
+      ¿Cuántos equipos tienen representación de las tres áreas? ¿Cuántos tienen representación de
+      exactamente dos áreas? Justifique el conteo.
+    </li>
+    <li>
+      Calcule la probabilidad de que las tres áreas estén representadas. Indique por qué puede aplicar
+      la definición clásica de probabilidad.
+    </li>
+    <li>
+      Sea E el evento &laquo;las tres áreas están representadas&raquo;. Deduzca P(Eᶜ) = 1 &minus; P(E) a
+      partir de los axiomas de probabilidad.
+    </li>
+  </ol>
+
+  <div class="parcial-extras">
+    <details class="parcial-desp pd-resultados">
+      <summary>
+        <span class="pd-icono">&#10003;</span>
+        <span class="pd-txt"><b>Resultados</b><small>Lo que va en la hoja, inciso por inciso</small></span>
+      </summary>
+      <div class="pd-cuerpo">
+        <p><strong>Planteo:</strong> Desarrollo \(D = 4\) &middot; Pruebas \(P = 3\) &middot; Infraestructura \(I = 2\) &middot; total 9 personas &middot; se eligen 3 sin orden.</p>
+
+        <span class="paso">a)</span>
+        <p>Total de equipos: el orden no importa (un equipo no tiene cargos) y son personas distintas, sin repetir, entonces son combinaciones de 9 en 3:</p>
+        <p>\[ C_r^n = \binom{n}{r} = \frac{n!}{r!\,(n-r)!} \qquad N = \binom{9}{3} = \frac{9!}{3!\,6!} = \frac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = 84 \]</p>
+
+        <p><strong>Tres áreas:</strong> el equipo tiene 3 personas y 3 áreas, así que lleva exactamente una de cada área. Se elige 1 de Desarrollo, 1 de Pruebas y 1 de Infraestructura; por la regla de la multiplicación:</p>
+        <p>\[ N = n_1 \cdot n_2 \cdot n_3 \qquad n(E) = \binom{4}{1} \cdot \binom{3}{1} \cdot \binom{2}{1} = 4 \cdot 3 \cdot 2 = 24 \]</p>
+
+        <p><strong>Exactamente dos áreas:</strong> dos personas de un área y una de otra área. Para cada caso, regla de la multiplicación, y se suman los casos porque no se pisan:</p>
+        <div class="tabla-wrap">
+          <table class="t full">
+            <tr><th>Caso</th><th>Cuenta</th><th>Equipos</th></tr>
+            <tr><td>2 de D y 1 de P</td><td>\(\binom{4}{2} \cdot \binom{3}{1} = 6 \cdot 3\)</td><td>18</td></tr>
+            <tr><td>2 de D y 1 de I</td><td>\(\binom{4}{2} \cdot \binom{2}{1} = 6 \cdot 2\)</td><td>12</td></tr>
+            <tr><td>2 de P y 1 de D</td><td>\(\binom{3}{2} \cdot \binom{4}{1} = 3 \cdot 4\)</td><td>12</td></tr>
+            <tr><td>2 de P y 1 de I</td><td>\(\binom{3}{2} \cdot \binom{2}{1} = 3 \cdot 2\)</td><td>6</td></tr>
+            <tr><td>2 de I y 1 de D</td><td>\(\binom{2}{2} \cdot \binom{4}{1} = 1 \cdot 4\)</td><td>4</td></tr>
+            <tr><td>2 de I y 1 de P</td><td>\(\binom{2}{2} \cdot \binom{3}{1} = 1 \cdot 3\)</td><td>3</td></tr>
+          </table>
+        </div>
+        <p>\[ 18 + 12 + 12 + 6 + 4 + 3 = 55 \]</p>
+        <p>Control por complemento: los equipos de una sola área son \(\binom{4}{3} + \binom{3}{3} + \binom{2}{3} = 4 + 1 + 0 = 5\) (de Infraestructura no se pueden elegir 3 de 2). Entonces:</p>
+        <p>\[ 84 - 24 - 5 = 55 \]</p>
+        <p><strong>Rta.:</strong> De los 84 equipos posibles, 24 tienen representación de las tres áreas y 55 de exactamente dos áreas (los 5 restantes son de una sola área).</p>
+
+        <span class="paso">b)</span>
+        <p>Se puede aplicar la definición clásica (Laplace) porque el espacio muestral es <strong>finito</strong> (84 equipos) y sus resultados son <strong>igualmente probables</strong> (el enunciado dice que todos los equipos tienen la misma probabilidad de ser elegidos).</p>
+        <p>\[ P(A) = \frac{n}{N} = \frac{\text{casos favorables}}{\text{casos posibles}} \qquad P(E) = \frac{24}{84} = \frac{2}{7} = 0{,}2857 \]</p>
+        <p><strong>Rta.:</strong> La probabilidad de que las tres áreas estén representadas es 0,2857: más o menos 2 de cada 7 equipos tienen a alguien de cada área.</p>
+
+        <span class="paso">c)</span>
+        <p>Axiomas de probabilidad: una función \(P\) que le asigna a cada evento \(A\) de \(S\) un número real es una probabilidad si cumple:</p>
+        <p><strong>A1 (no negatividad):</strong> \(P(A) \geq 0\) para todo evento \(A\).</p>
+        <p><strong>A2 (suceso seguro):</strong> \(P(S) = 1\).</p>
+        <p><strong>A3 (aditividad):</strong> si \(A_1, A_2, \dots\) son mutuamente excluyentes de a dos (\(A_i \cap A_j = \varnothing\) si \(i \neq j\)), entonces \(P(A_1 \cup A_2 \cup \dots) = P(A_1) + P(A_2) + \dots\)</p>
+        <p>Demostración:</p>
+        <p>1. \(E \cap E^c = \varnothing\) &mdash; un equipo no puede tener y no tener las tres áreas a la vez: \(E\) y \(E^c\) son mutuamente excluyentes.</p>
+        <p>2. \(E \cup E^c = S\) &mdash; todo equipo tiene las tres áreas o no las tiene.</p>
+        <p>3. \(P(E \cup E^c) = P(E) + P(E^c)\) &mdash; axioma A3, porque son mutuamente excluyentes (paso 1).</p>
+        <p>4. \(P(E \cup E^c) = P(S) = 1\) &mdash; por el paso 2 y el axioma A2.</p>
+        <p>5. \(P(E) + P(E^c) = 1\) &mdash; igualando 3 y 4.</p>
+        <p>6. \(P(E^c) = 1 - P(E) \quad \blacksquare\) &mdash; despejando.</p>
+        <p>Con los datos del ejercicio:</p>
+        <p>\[ P(E^c) = 1 - \frac{2}{7} = \frac{5}{7} = 0{,}7143 \]</p>
+        <p>Control: los equipos que no tienen las tres áreas son \(55 + 5 = 60\), y \(60/84 = 5/7\).</p>
+        <p><strong>Rta.:</strong> Queda demostrado que \(P(E^c) = 1 - P(E)\) usando A2 y A3; en este ejercicio, la probabilidad de que no estén las tres áreas es 0,7143.</p>
+      </div>
+    </details>
+
+    <details class="parcial-desp pd-explicacion">
+      <summary>
+        <span class="pd-icono">&#9998;</span>
+        <span class="pd-txt"><b>Explicación detallada</b><small>Tema, desarme del enunciado, resolución paso a paso y comparación con la guía</small></span>
+      </summary>
+      <div class="pd-cuerpo">
+
+        <h4>¿De qué tema es?</h4>
+        <p>
+          Conteo y definiciones de probabilidad (Unidad 1). Teoría: Unidad 1 &middot; Teoría, sección 3:
+          Qué es la probabilidad: Laplace, frecuencia y axiomas; sección 4: Conteo I: regla de la
+          multiplicación y permutaciones; sección 5: Conteo II: combinaciones (cuándo no importa el
+          orden); sección 6: Reglas aditivas y complemento.
+        </p>
+
+        <h4>Desarme del enunciado</h4>
+        <div class="tabla-wrap">
+          <table class="t full">
+            <tr><th>Frase del enunciado</th><th>Qué significa</th><th>La cuenta</th><th>A dónde va</th></tr>
+            <tr><td>&ldquo;4 de Desarrollo, 3 de Pruebas y 2 de Infraestructura&rdquo;</td><td>9 personas en tres grupos</td><td>\(4 + 3 + 2 = 9\)</td><td>todos los conteos</td></tr>
+            <tr><td>&ldquo;un equipo de 3 personas distintas&rdquo;</td><td>se eligen 3 sin repetir y sin cargos: no importa el orden</td><td>\(\binom{9}{3} = 84\)</td><td>casos posibles</td></tr>
+            <tr><td>&ldquo;representación de las tres áreas&rdquo;</td><td>al menos uno de cada área; con 3 personas, uno de cada una</td><td>\(4 \cdot 3 \cdot 2 = 24\)</td><td>a y casos favorables de b</td></tr>
+            <tr><td>&ldquo;exactamente dos áreas&rdquo;</td><td>dos de un área y uno de otra</td><td>6 casos que suman 55</td><td>a</td></tr>
+            <tr><td>&ldquo;todos los equipos tienen la misma probabilidad&rdquo;</td><td>resultados igualmente probables</td><td>&mdash;</td><td>b, justifica Laplace</td></tr>
+            <tr><td>&ldquo;Deduzca &hellip; a partir de los axiomas&rdquo;</td><td>demostración usando solo A1, A2 y A3</td><td>&mdash;</td><td>c</td></tr>
+          </table>
+        </div>
+
+        <span class="paso">Inciso a &mdash; Contar equipos</span>
+        <p>
+          <strong>Total.</strong> Elegir a Ana, Beto y Caro es el mismo equipo que Caro, Ana y Beto:
+          no importa el orden, así que son combinaciones (sección 5). \(\binom{9}{3} = 84\).
+        </p>
+        <p>
+          <strong>Tres áreas.</strong> Como el equipo tiene solo 3 lugares y hay 3 áreas, &ldquo;que estén
+          las tres&rdquo; obliga a que haya exactamente una persona de cada área. Son tres elecciones
+          seguidas (una de D, una de P, una de I), y por cada forma de hacer la primera se puede hacer
+          cualquiera de la segunda: regla de la multiplicación (sección 4). \(4 \cdot 3 \cdot 2 = 24\).
+        </p>
+        <p>
+          <strong>Exactamente dos áreas.</strong> Con 3 personas y solo 2 áreas, una de ellas pone 2
+          personas y la otra 1. Hay 3 formas de elegir qué área pone 2 y, para cada una, 2 formas de
+          elegir cuál pone 1: 6 casos. En cada caso se usan combinaciones para los dos de la misma área
+          (no importa el orden entre ellos) y se multiplica por la elección del tercero. Los casos no se
+          pisan (un equipo no puede ser &ldquo;2 de D y 1 de P&rdquo; y a la vez &ldquo;2 de P y 1 de
+          D&rdquo;), por eso se suman: 55.
+        </p>
+        <p>
+          <strong>Control.</strong> Todo equipo tiene 1, 2 o 3 áreas. Los de una sola área son 3 personas
+          del mismo grupo: \(\binom{4}{3} = 4\) de D, \(\binom{3}{3} = 1\) de P y ninguno de I, porque
+          no se pueden sacar 3 de un grupo de 2 (\(\binom{2}{3} = 0\)). Entonces
+          \(84 - 24 - 5 = 55\): coincide. En la hoja alcanza con una de las dos formas; la otra sirve
+          para chequear.
+        </p>
+        <div class="caja caja-calc">
+          <span class="caja-tit">En la calculadora</span>
+          <p><code>9 nCr 3 =</code> da <code>84</code>; <code>4 nCr 2 =</code> da <code>6</code>; <code>3 nCr 2 =</code> da <code>3</code>.</p>
+        </div>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta a</span>
+          <p>24 equipos con las tres áreas y 55 con exactamente dos (de un total de 84).</p>
+        </div>
+
+        <span class="paso">Inciso b &mdash; Probabilidad con Laplace</span>
+        <p>
+          La definición clásica (sección 3) pide que los resultados posibles sean <strong>igualmente
+          probables</strong>, y para contarlos tienen que ser una cantidad finita. Las dos cosas se
+          cumplen: hay 84 equipos y el enunciado dice que todos tienen la misma probabilidad. Por eso
+          alcanza con dividir favorables (24, del inciso a) por posibles (84). Si en la justificación
+          falta &ldquo;igualmente probables&rdquo;, está incompleta.
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta b</span>
+          <p>\(P(E) = 24/84 = 2/7 = 0{,}2857\).</p>
+        </div>
+
+        <span class="paso">Inciso c &mdash; El complemento desde los axiomas</span>
+        <p>
+          &ldquo;Deducir a partir de los axiomas&rdquo; significa no usar la fórmula del complemento como
+          dato: hay que llegar a ella usando solo A1, A2 y A3 (sección 3). La idea (sección 6, &ldquo;De
+          dónde sale&rdquo;): \(E\) y \(E^c\) no se pisan y entre los dos cubren todo \(S\). Que no se
+          pisen permite usar A3 (sumar); que cubran todo permite usar A2 (vale 1). Igualando, se despeja.
+          Cada renglón de la hoja dice qué axioma o qué propiedad usa.
+        </p>
+        <p>
+          Con los números: \(1 - 2/7 = 5/7 = 0{,}7143\), y se controla contando: \(55 + 5 = 60\) equipos
+          sin las tres áreas, \(60/84 = 5/7\).
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta c</span>
+          <p>\(P(E^c) = 1 - P(E)\) por A3 y A2; aquí \(P(E^c) = 5/7 = 0{,}7143\).</p>
+        </div>
+
+        <h4>Parecido en la teoría</h4>
+        <p>
+          Unidad 1 &middot; Teoría, sección 5, Ejemplo 2 (Comités: 2 químicos de 4 y 1 físico de 3, que
+          es el mismo cálculo que el caso &ldquo;2 de D y 1 de P&rdquo;) y Ejemplo 4 (Las diez fichas,
+          Primer Parcial 2025, ej. 1).
+        </p>
+
+        <div class="caja caja-ojo">
+          <span class="caja-tit">Las trampas de este ejercicio</span>
+          <ul>
+            <li>Usar permutaciones para el total: el equipo no tiene cargos, el orden no importa.</li>
+            <li>Olvidarse de algún caso de &ldquo;exactamente dos áreas&rdquo;: son 6 (qué área pone 2 y cuál pone 1).</li>
+            <li>Justificar Laplace sin decir &ldquo;igualmente probables&rdquo; (y finito).</li>
+            <li>En c, usar \(P(E^c) = 1 - P(E)\) como paso de la demostración: es lo que hay que demostrar.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>

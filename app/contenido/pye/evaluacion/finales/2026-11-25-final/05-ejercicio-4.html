@@ -1,0 +1,459 @@
+<!-- ==================== EJERCICIO 4 ==================== -->
+<section class="parcial-ej">
+  <div class="parcial-ej-cab">
+    <h2>Ejercicio 4</h2>
+    <span class="parcial-pts">25 puntos</span>
+    <span class="parcial-tema">Unidad 6 &middot; Normal (problema inverso) &middot; Intervalo con \(t\) y prueba de hipótesis (Unidades 8 y 9)</span>
+  </div>
+
+  <p>
+    Antes de un cambio de compresión, el tamaño de un archivo generado por un servicio seguía una
+    distribución normal con media 100 MB y desvío estándar 4 MB. Tras el cambio, se tomó una muestra
+    aleatoria de 16 archivos. La media muestral fue 102,5 MB y el desvío estándar muestral, 4 MB. Para
+    el proceso nuevo suponga normalidad y desvío estándar poblacional desconocido.
+  </p>
+
+  <ol class="parcial-incisos">
+    <li>
+      Con el modelo anterior al cambio, determine un límite de tamaño tal que quede por encima de ese
+      límite solo el 5&nbsp;% de los archivos.
+    </li>
+    <li>
+      Para el proceso nuevo, identifique el parámetro de interés y justifique la distribución y los
+      grados de libertad que utilizará para construir un intervalo de confianza.
+    </li>
+    <li>
+      Construya e interprete un intervalo bilateral del 95&nbsp;% para el tamaño medio con la nueva
+      compresión.
+    </li>
+    <li>
+      El equipo sostiene que el tamaño medio sigue siendo 100 MB. Plantee un contraste bilateral al
+      5&nbsp;%, calcule el estadístico y tome la decisión usando el intervalo anterior o los valores
+      críticos. Concluya en términos del problema.
+    </li>
+  </ol>
+
+  <div class="parcial-extras">
+    <details class="parcial-desp pd-resultados">
+      <summary>
+        <span class="pd-icono">&#10003;</span>
+        <span class="pd-txt"><b>Resultados</b><small>Lo que va en la hoja, inciso por inciso</small></span>
+      </summary>
+      <div class="pd-cuerpo">
+        <span class="paso">a)</span>
+        <p>\(X\): tamaño del archivo (MB), con el modelo anterior al cambio &rarr; v.a. continua &middot; \(X \sim N(100;\ 4)\)</p>
+        <p>\[ P(X &gt; x) = 0{,}05 \;\Longleftrightarrow\; P(X \leq x) = 0{,}95 \;\Longleftrightarrow\; F(z) = 0{,}95 \]</p>
+        <p>Tabla normal: 0,95 está entre \(F(1{,}64) = 0{,}9495\) (fila 1,6, columna 0,04) y \(F(1{,}65) = 0{,}9505\) (fila 1,6, columna 0,05) &rarr; \(z = 1{,}645\)</p>
+        <p>\[ x = \mu + z \cdot \sigma = 100 + 1{,}645 \cdot 4 = 106{,}58 \text{ MB} \]</p>
+        <p><strong>Rta.:</strong> El límite es 106,58 MB: con el modelo anterior, solo el 5&nbsp;% de los archivos pesa más de 106,58 MB.</p>
+
+        <span class="paso">b)</span>
+        <p><strong>Parámetro de interés:</strong> \(\mu\) = tamaño medio (en MB) de todos los archivos generados con la compresión nueva.</p>
+        <p>Datos: \(n = 16\); \(\bar{x} = 102{,}5\) MB; \(s = 4\) MB.</p>
+        <p><strong>Justificación:</strong> La población es normal, el desvío poblacional \(\sigma\) es desconocido y la muestra es chica (\(n = 16 &lt; 30\)): se reemplaza \(\sigma\) por el desvío muestral \(S\) y se usa la distribución \(t\) de Student con \(\nu = n - 1 = 16 - 1 = 15\) grados de libertad.</p>
+        <p>\[ T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{15} \]</p>
+
+        <span class="paso">c)</span>
+        <p>\(1 - \alpha = 0{,}95 \Rightarrow \alpha = 0{,}05 \Rightarrow \alpha/2 = 0{,}025\)</p>
+        <p>Tabla \(t\): fila \(\nu = 15\), columna 0,025 &rarr; \(t_{(0{,}025;\ 15)} = 2{,}131\)</p>
+        <p>\[ E = t_{(\alpha/2;\ \nu)} \cdot \frac{s}{\sqrt{n}} = 2{,}131 \cdot \frac{4}{\sqrt{16}} = 2{,}131 \cdot 1 = 2{,}131 \]</p>
+        <p>\[ \bar{x} - E &lt; \mu &lt; \bar{x} + E \;\Longrightarrow\; 102{,}5 - 2{,}131 &lt; \mu &lt; 102{,}5 + 2{,}131 \]</p>
+        <p>\[ IC_{95\%}(\mu) = (100{,}369\ ;\ 104{,}631) \approx (100{,}37\ ;\ 104{,}63) \text{ MB} \]</p>
+        <p><strong>Rta.:</strong> Con un 95&nbsp;% de confianza, el tamaño medio de los archivos con la compresión nueva está entre 100,37 y 104,63 MB.</p>
+
+        <span class="paso">d)</span>
+        <p>1) \(H_0: \mu = 100\) &nbsp;&nbsp; \(H_1: \mu \neq 100\)</p>
+        <p>2) \(\alpha = 0{,}05\)</p>
+        <p>3) Estadístico (\(\sigma\) desconocida, \(n = 16 &lt; 30\) &rarr; \(t\) con \(\nu = 15\)):</p>
+        <p>\[ t = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} = \frac{102{,}5 - 100}{4/\sqrt{16}} = \frac{2{,}5}{1} = 2{,}5 \]</p>
+        <p>4) Valores críticos: tabla \(t\), fila \(\nu = 15\), columna 0,025 &rarr; \(\pm 2{,}131\). Región de rechazo: \(t &lt; -2{,}131\) o \(t &gt; 2{,}131\).</p>
+        <p>5) Decisión: \(2{,}5 &gt; 2{,}131\) &rArr; <strong>se rechaza \(H_0\)</strong>. Con el intervalo del inciso c: 100 no está en \((100{,}37\ ;\ 104{,}63)\) &rArr; se rechaza \(H_0\) (lo mismo).</p>
+        <p><strong>Rta.:</strong> Con un 5&nbsp;% de significación, hay evidencia de que el tamaño medio de los archivos cambió con la compresión nueva: ya no es 100 MB. Como todo el intervalo queda por encima de 100, los datos indican que el tamaño medio aumentó.</p>
+      </div>
+    </details>
+
+    <details class="parcial-desp pd-explicacion">
+      <summary>
+        <span class="pd-icono">&#9998;</span>
+        <span class="pd-txt"><b>Explicación detallada</b><small>Tema, desarme del enunciado, resolución paso a paso y comparación con la guía</small></span>
+      </summary>
+      <div class="pd-cuerpo">
+
+        <h4>¿De qué tema es?</h4>
+        <p>
+          El inciso a es sobre <strong>un archivo</strong> con el modelo viejo: Normal, problema inverso
+          (Unidad 6 &middot; Teoría, sección 4: Estandarización y uso de la tabla \(Z\), y sección 11: Cómo
+          usar la tabla de la normal, &ldquo;Buscar al revés&rdquo;). b, c y d son sobre <strong>el
+          promedio</strong> del proceso nuevo: intervalo con \(t\) (Unidad 8 &middot; Teoría, sección 3:
+          Intervalo de confianza para la media \(\mu\)) y prueba bilateral (Unidad 9 &middot; Teoría,
+          sección 6: Prueba para \(\mu\) con t, y sección 8: Intervalo de confianza y prueba bilateral).
+        </p>
+
+        <h4>Desarme del enunciado</h4>
+        <div class="tabla-wrap">
+          <table class="t full">
+            <tr><th>Frase del enunciado</th><th>Qué significa</th><th>La cuenta</th><th>A dónde va</th></tr>
+            <tr><td>&ldquo;antes&hellip; normal con media 100 MB y desvío estándar 4 MB&rdquo;</td><td>el modelo de <strong>un archivo</strong> antes del cambio; 4 es \(\sigma\)</td><td>\(X \sim N(100;\ 4)\)</td><td>a</td></tr>
+            <tr><td>&ldquo;quede por encima de ese límite solo el 5&nbsp;%&rdquo;</td><td>dan el área de la cola derecha y piden el borde: problema inverso</td><td>a la izquierda queda \(1 - 0{,}05 = 0{,}95\)</td><td>a: \(x = \mu + z\sigma\)</td></tr>
+            <tr><td>&ldquo;muestra aleatoria de 16 archivos&rdquo;, &ldquo;media muestral 102,5&rdquo;</td><td>datos de la muestra nueva</td><td>\(n = 16\), \(\bar{x} = 102{,}5\)</td><td>b, c, d</td></tr>
+            <tr><td>&ldquo;desvío estándar muestral, 4 MB&rdquo;</td><td>es \(S\), no \(\sigma\)</td><td>\(s/\sqrt{n} = 4/4 = 1\)</td><td>c, d</td></tr>
+            <tr><td>&ldquo;suponga normalidad y desvío estándar poblacional desconocido&rdquo;</td><td>\(\sigma\) desconocida, \(n &lt; 30\), población normal</td><td>\(\nu = 16 - 1 = 15\)</td><td>b: \(t\) de Student</td></tr>
+            <tr><td>&ldquo;intervalo bilateral del 95&nbsp;%&rdquo;</td><td>5&nbsp;% afuera, 2,5&nbsp;% por cola</td><td>\(\alpha/2 = 0{,}025\)</td><td>c: \(t_{(0{,}025;\ 15)} = 2{,}131\)</td></tr>
+            <tr><td>&ldquo;sigue siendo 100 MB&rdquo;, &ldquo;contraste bilateral al 5&nbsp;%&rdquo;</td><td>el valor a probar, sin dirección</td><td>\(\alpha = 0{,}05\)</td><td>d: \(H_0: \mu = 100\), \(H_1: \mu \neq 100\)</td></tr>
+          </table>
+        </div>
+
+        <span class="paso">Inciso a &mdash; El límite del 5&nbsp;% de arriba (problema inverso)</span>
+        <p>
+          Acá se conoce el área y se busca \(x\). &ldquo;Que quede por encima solo el 5&nbsp;%&rdquo; es la
+          cola de la <strong>derecha</strong>: \(P(X &gt; x) = 0{,}05\). La tabla da el área a la
+          <strong>izquierda</strong>, así que se pasa al complemento: \(P(X \leq x) = 1 - 0{,}05 = 0{,}95\).
+        </p>
+        <p>
+          <strong>Búsqueda en la tabla (al revés).</strong> Se busca 0,95 <strong>adentro</strong> de la
+          tabla y se lee en qué fila y columna está. 0,95 es mayor que 0,5 &rarr; página de los positivos.
+          No está exacto: en la fila 1,6 aparecen los dos números que lo rodean.
+        </p>
+        <ul>
+          <li>0,9495, en la columna 0,04: le faltan \(0{,}9500 - 0{,}9495 = 0{,}0005\).</li>
+          <li>0,9505, en la columna 0,05: se pasa por \(0{,}9505 - 0{,}9500 = 0{,}0005\).</li>
+        </ul>
+        <p>
+          Los dos quedan a la misma distancia, justo en el medio, así que se toma el \(z\) del medio:
+          \(1{,}64\) y \(1{,}65\) &rarr; \(z = 1{,}645\). Es positivo, como tenía que ser: el límite de
+          arriba está por encima de la media.
+        </p>
+        <p>
+          Después se vuelve de \(z\) a \(x\), despejando de \(z = \frac{x - \mu}{\sigma}\):
+          \(x = \mu + z \cdot \sigma = 100 + 1{,}645 \cdot 4 = 100 + 6{,}58 = 106{,}58\) MB. El límite queda
+          1,645 desvíos por encima de la media.
+        </p>
+        <p>El gráfico se arma en cuatro pasos.</p>
+
+        <p><strong>Paso 1 &mdash; El eje y la escala.</strong>
+          En el eje horizontal va \(x\), el tamaño en MB. El centro es \(\mu = 100\) y se pone una marca
+          por cada desvío (\(\sigma = 4\) MB) para cada lado: \(100 \pm 4\) da 96 y 104;
+          \(100 \pm 2 \cdot 4\) da 92 y 108; \(100 \pm 3 \cdot 4\) da 88 y 112. Debajo de cada marca va su
+          \(z\), cuántos desvíos se aleja de la media: por ejemplo \(\frac{108 - 100}{4} = 2\). El eje
+          vertical no lleva números: en la Normal la probabilidad es el área.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej4-ejes">
+          <svg viewBox="0 0 620 250" role="img" aria-label="Paso 1: el eje horizontal con una marca en cada desvío: 88, 92, 96, 100, 104, 108 y 112 MB, y debajo su z: de −3 a 3" style="max-width:100%;height:auto">
+  <line class="eje" x1="30" y1="205" x2="595" y2="205"/>
+  <line class="eje" x1="107.5" y1="205" x2="107.5" y2="211"/>
+  <text class="rotulo" x="107.5" y="224" text-anchor="middle">88</text>
+  <text class="rotulo" x="107.5" y="242" text-anchor="middle">−3</text>
+  <line class="eje" x1="175.0" y1="205" x2="175.0" y2="211"/>
+  <text class="rotulo" x="175.0" y="224" text-anchor="middle">92</text>
+  <text class="rotulo" x="175.0" y="242" text-anchor="middle">−2</text>
+  <line class="eje" x1="242.5" y1="205" x2="242.5" y2="211"/>
+  <text class="rotulo" x="242.5" y="224" text-anchor="middle">96</text>
+  <text class="rotulo" x="242.5" y="242" text-anchor="middle">−1</text>
+  <line class="eje" x1="310.0" y1="205" x2="310.0" y2="211"/>
+  <text class="rotulo" x="310.0" y="224" text-anchor="middle">100</text>
+  <text class="rotulo" x="310.0" y="242" text-anchor="middle">0</text>
+  <line class="eje" x1="377.5" y1="205" x2="377.5" y2="211"/>
+  <text class="rotulo" x="377.5" y="224" text-anchor="middle">104</text>
+  <text class="rotulo" x="377.5" y="242" text-anchor="middle">1</text>
+  <line class="eje" x1="445.0" y1="205" x2="445.0" y2="211"/>
+  <text class="rotulo" x="445.0" y="224" text-anchor="middle">108</text>
+  <text class="rotulo" x="445.0" y="242" text-anchor="middle">2</text>
+  <line class="eje" x1="512.5" y1="205" x2="512.5" y2="211"/>
+  <text class="rotulo" x="512.5" y="224" text-anchor="middle">112</text>
+  <text class="rotulo" x="512.5" y="242" text-anchor="middle">3</text>
+  <text class="rotulo" x="62" y="224" text-anchor="middle">x (MB)</text>
+  <text class="rotulo" x="62" y="242" text-anchor="middle">z</text>
+</svg>
+        </div>
+
+        <p><strong>Paso 2 &mdash; La campana.</strong>
+          El punto más alto está arriba de la media, 100, y la curva es simétrica: la línea punteada en
+          100 la parte en dos mitades de área 0,5. A un desvío de la media, en 96 y 104, están los puntos de
+          inflexión (donde la curva deja de doblarse hacia abajo y empieza a abrirse). En 88 y 112 ya casi
+          toca el eje.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej4-campana">
+          <svg viewBox="0 0 620 250" role="img" aria-label="Paso 2: la campana, con el máximo en 100, los puntos de inflexión en 96 y 104 y la línea punteada de simetría en 100; en 88 y 112 ya casi toca el eje" style="max-width:100%;height:auto">
+  <path class="campana" d="M 40.0,204.9 L 40.0,204.9 L 44.5,204.9 L 49.0,204.9 L 53.5,204.9 L 58.0,204.9 L 62.5,204.8 L 67.0,204.8 L 71.5,204.7 L 76.0,204.6 L 80.5,204.5 L 85.0,204.4 L 89.5,204.3 L 94.0,204.1 L 98.5,203.9 L 103.0,203.6 L 107.5,203.3 L 112.0,202.9 L 116.5,202.5 L 121.0,201.9 L 125.5,201.3 L 130.0,200.6 L 134.5,199.7 L 139.0,198.7 L 143.5,197.6 L 148.0,196.3 L 152.5,194.8 L 157.0,193.1 L 161.5,191.2 L 166.0,189.1 L 170.5,186.7 L 175.0,184.0 L 179.5,181.1 L 184.0,177.9 L 188.5,174.3 L 193.0,170.5 L 197.5,166.4 L 202.0,161.9 L 206.5,157.2 L 211.0,152.1 L 215.5,146.8 L 220.0,141.3 L 224.5,135.5 L 229.0,129.6 L 233.5,123.5 L 238.0,117.2 L 242.5,111.0 L 247.0,104.7 L 251.5,98.5 L 256.0,92.4 L 260.5,86.5 L 265.0,80.9 L 269.5,75.5 L 274.0,70.5 L 278.5,66.0 L 283.0,61.9 L 287.5,58.4 L 292.0,55.4 L 296.5,53.1 L 301.0,51.4 L 305.5,50.3 L 310.0,50.0 L 314.5,50.3 L 319.0,51.4 L 323.5,53.1 L 328.0,55.4 L 332.5,58.4 L 337.0,61.9 L 341.5,66.0 L 346.0,70.5 L 350.5,75.5 L 355.0,80.9 L 359.5,86.5 L 364.0,92.4 L 368.5,98.5 L 373.0,104.7 L 377.5,111.0 L 382.0,117.2 L 386.5,123.5 L 391.0,129.6 L 395.5,135.5 L 400.0,141.3 L 404.5,146.8 L 409.0,152.1 L 413.5,157.2 L 418.0,161.9 L 422.5,166.4 L 427.0,170.5 L 431.5,174.3 L 436.0,177.9 L 440.5,181.1 L 445.0,184.0 L 449.5,186.7 L 454.0,189.1 L 458.5,191.2 L 463.0,193.1 L 467.5,194.8 L 472.0,196.3 L 476.5,197.6 L 481.0,198.7 L 485.5,199.7 L 490.0,200.6 L 494.5,201.3 L 499.0,201.9 L 503.5,202.5 L 508.0,202.9 L 512.5,203.3 L 517.0,203.6 L 521.5,203.9 L 526.0,204.1 L 530.5,204.3 L 535.0,204.4 L 539.5,204.5 L 544.0,204.6 L 548.5,204.7 L 553.0,204.8 L 557.5,204.8 L 562.0,204.9 L 566.5,204.9 L 571.0,204.9 L 575.5,204.9 L 580.0,204.9"/>
+  <line class="eje" x1="30" y1="205" x2="595" y2="205"/>
+  <line class="eje" x1="107.5" y1="205" x2="107.5" y2="211"/>
+  <text class="rotulo" x="107.5" y="224" text-anchor="middle">88</text>
+  <text class="rotulo" x="107.5" y="242" text-anchor="middle">−3</text>
+  <line class="eje" x1="175.0" y1="205" x2="175.0" y2="211"/>
+  <text class="rotulo" x="175.0" y="224" text-anchor="middle">92</text>
+  <text class="rotulo" x="175.0" y="242" text-anchor="middle">−2</text>
+  <line class="eje" x1="242.5" y1="205" x2="242.5" y2="211"/>
+  <text class="rotulo" x="242.5" y="224" text-anchor="middle">96</text>
+  <text class="rotulo" x="242.5" y="242" text-anchor="middle">−1</text>
+  <line class="eje" x1="310.0" y1="205" x2="310.0" y2="211"/>
+  <text class="rotulo" x="310.0" y="224" text-anchor="middle">100</text>
+  <text class="rotulo" x="310.0" y="242" text-anchor="middle">0</text>
+  <line class="eje" x1="377.5" y1="205" x2="377.5" y2="211"/>
+  <text class="rotulo" x="377.5" y="224" text-anchor="middle">104</text>
+  <text class="rotulo" x="377.5" y="242" text-anchor="middle">1</text>
+  <line class="eje" x1="445.0" y1="205" x2="445.0" y2="211"/>
+  <text class="rotulo" x="445.0" y="224" text-anchor="middle">108</text>
+  <text class="rotulo" x="445.0" y="242" text-anchor="middle">2</text>
+  <line class="eje" x1="512.5" y1="205" x2="512.5" y2="211"/>
+  <text class="rotulo" x="512.5" y="224" text-anchor="middle">112</text>
+  <text class="rotulo" x="512.5" y="242" text-anchor="middle">3</text>
+  <text class="rotulo" x="62" y="224" text-anchor="middle">x (MB)</text>
+  <text class="rotulo" x="62" y="242" text-anchor="middle">z</text>
+  <line class="guia" x1="310" y1="50" x2="310" y2="205"/>
+  <circle class="punto" cx="242.5" cy="111.0" r="5"/>
+  <circle class="punto" cx="310.0" cy="50.0" r="5"/>
+  <circle class="punto" cx="377.5" cy="111.0" r="5"/>
+  <text class="rotulo" x="320" y="48" text-anchor="start">máximo en 100</text>
+  <text class="rotulo" x="387.5" y="105.0" text-anchor="start">inflexión en 104</text>
+  <text class="rotulo" x="232.5" y="105.0" text-anchor="end">inflexión en 96</text>
+</svg>
+        </div>
+
+        <p><strong>Paso 3 &mdash; El área que da el enunciado.</strong>
+          Se pinta la cola de la derecha, que vale 0,05; a la izquierda queda 0,95. El borde todavía no se
+          conoce (\(x = ?\)), pero ya se puede saber entre qué marcas cae: más allá de 104 (un desvío)
+          queda \(1 - F(1) = 1 - 0{,}8413 = 0{,}1587\), más que 0,05, y más allá de 108 (dos desvíos)
+          queda \(1 - F(2) = 1 - 0{,}9772 = 0{,}0228\), menos que 0,05. Entonces el corte está entre 104
+          y 108.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej4-cola">
+          <svg viewBox="0 0 620 250" role="img" aria-label="Paso 3: la cola derecha sombreada con área 0,05 y a la izquierda 0,95; el borde todavía no se conoce: x = ?, entre 104 y 108" style="max-width:100%;height:auto">
+  <path class="area" d="M 421.0,205 L 421.0,164.9 L 421.0,164.9 L 423.0,166.8 L 425.0,168.7 L 427.0,170.5 L 429.0,172.2 L 431.0,173.9 L 433.0,175.5 L 434.9,177.1 L 436.9,178.5 L 438.9,180.0 L 440.9,181.4 L 442.9,182.7 L 444.9,183.9 L 446.9,185.2 L 448.9,186.3 L 450.8,187.4 L 452.8,188.5 L 454.8,189.5 L 456.8,190.4 L 458.8,191.3 L 460.8,192.2 L 462.8,193.0 L 464.8,193.8 L 466.7,194.5 L 468.7,195.2 L 470.7,195.9 L 472.7,196.5 L 474.7,197.1 L 476.7,197.6 L 478.7,198.2 L 480.6,198.7 L 482.6,199.1 L 484.6,199.5 L 486.6,199.9 L 488.6,200.3 L 490.6,200.7 L 492.6,201.0 L 494.6,201.3 L 496.5,201.6 L 498.5,201.9 L 500.5,202.1 L 502.5,202.3 L 504.5,202.6 L 506.5,202.8 L 508.5,202.9 L 510.5,203.1 L 512.4,203.3 L 514.4,203.4 L 516.4,203.6 L 518.4,203.7 L 520.4,203.8 L 522.4,203.9 L 524.4,204.0 L 526.4,204.1 L 528.3,204.2 L 530.3,204.2 L 532.3,204.3 L 534.3,204.4 L 536.3,204.4 L 538.3,204.5 L 540.3,204.5 L 542.2,204.6 L 544.2,204.6 L 546.2,204.7 L 548.2,204.7 L 550.2,204.7 L 552.2,204.8 L 554.2,204.8 L 556.2,204.8 L 558.1,204.8 L 560.1,204.8 L 562.1,204.9 L 564.1,204.9 L 566.1,204.9 L 568.1,204.9 L 570.1,204.9 L 572.1,204.9 L 574.0,204.9 L 576.0,204.9 L 578.0,204.9 L 580.0,204.9 L 580.0,205 Z"/>
+  <path class="campana" d="M 40.0,204.9 L 40.0,204.9 L 44.5,204.9 L 49.0,204.9 L 53.5,204.9 L 58.0,204.9 L 62.5,204.8 L 67.0,204.8 L 71.5,204.7 L 76.0,204.6 L 80.5,204.5 L 85.0,204.4 L 89.5,204.3 L 94.0,204.1 L 98.5,203.9 L 103.0,203.6 L 107.5,203.3 L 112.0,202.9 L 116.5,202.5 L 121.0,201.9 L 125.5,201.3 L 130.0,200.6 L 134.5,199.7 L 139.0,198.7 L 143.5,197.6 L 148.0,196.3 L 152.5,194.8 L 157.0,193.1 L 161.5,191.2 L 166.0,189.1 L 170.5,186.7 L 175.0,184.0 L 179.5,181.1 L 184.0,177.9 L 188.5,174.3 L 193.0,170.5 L 197.5,166.4 L 202.0,161.9 L 206.5,157.2 L 211.0,152.1 L 215.5,146.8 L 220.0,141.3 L 224.5,135.5 L 229.0,129.6 L 233.5,123.5 L 238.0,117.2 L 242.5,111.0 L 247.0,104.7 L 251.5,98.5 L 256.0,92.4 L 260.5,86.5 L 265.0,80.9 L 269.5,75.5 L 274.0,70.5 L 278.5,66.0 L 283.0,61.9 L 287.5,58.4 L 292.0,55.4 L 296.5,53.1 L 301.0,51.4 L 305.5,50.3 L 310.0,50.0 L 314.5,50.3 L 319.0,51.4 L 323.5,53.1 L 328.0,55.4 L 332.5,58.4 L 337.0,61.9 L 341.5,66.0 L 346.0,70.5 L 350.5,75.5 L 355.0,80.9 L 359.5,86.5 L 364.0,92.4 L 368.5,98.5 L 373.0,104.7 L 377.5,111.0 L 382.0,117.2 L 386.5,123.5 L 391.0,129.6 L 395.5,135.5 L 400.0,141.3 L 404.5,146.8 L 409.0,152.1 L 413.5,157.2 L 418.0,161.9 L 422.5,166.4 L 427.0,170.5 L 431.5,174.3 L 436.0,177.9 L 440.5,181.1 L 445.0,184.0 L 449.5,186.7 L 454.0,189.1 L 458.5,191.2 L 463.0,193.1 L 467.5,194.8 L 472.0,196.3 L 476.5,197.6 L 481.0,198.7 L 485.5,199.7 L 490.0,200.6 L 494.5,201.3 L 499.0,201.9 L 503.5,202.5 L 508.0,202.9 L 512.5,203.3 L 517.0,203.6 L 521.5,203.9 L 526.0,204.1 L 530.5,204.3 L 535.0,204.4 L 539.5,204.5 L 544.0,204.6 L 548.5,204.7 L 553.0,204.8 L 557.5,204.8 L 562.0,204.9 L 566.5,204.9 L 571.0,204.9 L 575.5,204.9 L 580.0,204.9"/>
+  <line class="eje" x1="30" y1="205" x2="595" y2="205"/>
+  <line class="eje" x1="107.5" y1="205" x2="107.5" y2="211"/>
+  <line class="eje" x1="175.0" y1="205" x2="175.0" y2="211"/>
+  <line class="eje" x1="242.5" y1="205" x2="242.5" y2="211"/>
+  <line class="eje" x1="310.0" y1="205" x2="310.0" y2="211"/>
+  <line class="eje" x1="377.5" y1="205" x2="377.5" y2="211"/>
+  <line class="eje" x1="445.0" y1="205" x2="445.0" y2="211"/>
+  <line class="eje" x1="512.5" y1="205" x2="512.5" y2="211"/>
+  <text class="rotulo" x="62" y="224" text-anchor="middle">x (MB)</text>
+  <text class="rotulo" x="62" y="242" text-anchor="middle">z</text>
+  <line class="guia" x1="310" y1="50" x2="310" y2="205"/>
+  <text class="rotulo" x="310" y="224" text-anchor="middle">μ = 100</text>
+  <text class="rotulo" x="310" y="242" text-anchor="middle">z = 0</text>
+  <line class="corte" x1="421.0" y1="164.9" x2="421.0" y2="205"/>
+  <text class="rotulo" x="421.0" y="224" text-anchor="middle">x = ?</text>
+  <text class="rotulo" x="421.0" y="242" text-anchor="middle">z = ?</text>
+  <text class="valor" x="250" y="170" text-anchor="middle">0,95</text>
+  <text class="valor" x="520" y="180" text-anchor="middle">0,05</text>
+</svg>
+        </div>
+
+        <p><strong>Paso 4 &mdash; El corte con el valor de la tabla.</strong>
+          \(z = 1{,}645\): un desvío lleva a 104 y el 0,645 que falta es \(0{,}645 \cdot 4 = 2{,}58\) MB más,
+          así que \(104 + 2{,}58 = 106{,}58\), entre las marcas de 104 y 108, como se había previsto.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej4-a">
+          <svg viewBox="0 0 620 250" role="img" aria-label="Paso 4: el corte en 106,58 MB (z = 1,645): a la izquierda queda 0,95 y la cola derecha sombreada, 0,05, son los archivos que superan el límite" style="max-width:100%;height:auto">
+  <path class="area" d="M 421.0,205 L 421.0,164.9 L 421.0,164.9 L 423.0,166.8 L 425.0,168.7 L 427.0,170.5 L 429.0,172.2 L 431.0,173.9 L 433.0,175.5 L 434.9,177.1 L 436.9,178.5 L 438.9,180.0 L 440.9,181.4 L 442.9,182.7 L 444.9,183.9 L 446.9,185.2 L 448.9,186.3 L 450.8,187.4 L 452.8,188.5 L 454.8,189.5 L 456.8,190.4 L 458.8,191.3 L 460.8,192.2 L 462.8,193.0 L 464.8,193.8 L 466.7,194.5 L 468.7,195.2 L 470.7,195.9 L 472.7,196.5 L 474.7,197.1 L 476.7,197.6 L 478.7,198.2 L 480.6,198.7 L 482.6,199.1 L 484.6,199.5 L 486.6,199.9 L 488.6,200.3 L 490.6,200.7 L 492.6,201.0 L 494.6,201.3 L 496.5,201.6 L 498.5,201.9 L 500.5,202.1 L 502.5,202.3 L 504.5,202.6 L 506.5,202.8 L 508.5,202.9 L 510.5,203.1 L 512.4,203.3 L 514.4,203.4 L 516.4,203.6 L 518.4,203.7 L 520.4,203.8 L 522.4,203.9 L 524.4,204.0 L 526.4,204.1 L 528.3,204.2 L 530.3,204.2 L 532.3,204.3 L 534.3,204.4 L 536.3,204.4 L 538.3,204.5 L 540.3,204.5 L 542.2,204.6 L 544.2,204.6 L 546.2,204.7 L 548.2,204.7 L 550.2,204.7 L 552.2,204.8 L 554.2,204.8 L 556.2,204.8 L 558.1,204.8 L 560.1,204.8 L 562.1,204.9 L 564.1,204.9 L 566.1,204.9 L 568.1,204.9 L 570.1,204.9 L 572.1,204.9 L 574.0,204.9 L 576.0,204.9 L 578.0,204.9 L 580.0,204.9 L 580.0,205 Z"/>
+  <path class="campana" d="M 40.0,204.9 L 40.0,204.9 L 44.5,204.9 L 49.0,204.9 L 53.5,204.9 L 58.0,204.9 L 62.5,204.8 L 67.0,204.8 L 71.5,204.7 L 76.0,204.6 L 80.5,204.5 L 85.0,204.4 L 89.5,204.3 L 94.0,204.1 L 98.5,203.9 L 103.0,203.6 L 107.5,203.3 L 112.0,202.9 L 116.5,202.5 L 121.0,201.9 L 125.5,201.3 L 130.0,200.6 L 134.5,199.7 L 139.0,198.7 L 143.5,197.6 L 148.0,196.3 L 152.5,194.8 L 157.0,193.1 L 161.5,191.2 L 166.0,189.1 L 170.5,186.7 L 175.0,184.0 L 179.5,181.1 L 184.0,177.9 L 188.5,174.3 L 193.0,170.5 L 197.5,166.4 L 202.0,161.9 L 206.5,157.2 L 211.0,152.1 L 215.5,146.8 L 220.0,141.3 L 224.5,135.5 L 229.0,129.6 L 233.5,123.5 L 238.0,117.2 L 242.5,111.0 L 247.0,104.7 L 251.5,98.5 L 256.0,92.4 L 260.5,86.5 L 265.0,80.9 L 269.5,75.5 L 274.0,70.5 L 278.5,66.0 L 283.0,61.9 L 287.5,58.4 L 292.0,55.4 L 296.5,53.1 L 301.0,51.4 L 305.5,50.3 L 310.0,50.0 L 314.5,50.3 L 319.0,51.4 L 323.5,53.1 L 328.0,55.4 L 332.5,58.4 L 337.0,61.9 L 341.5,66.0 L 346.0,70.5 L 350.5,75.5 L 355.0,80.9 L 359.5,86.5 L 364.0,92.4 L 368.5,98.5 L 373.0,104.7 L 377.5,111.0 L 382.0,117.2 L 386.5,123.5 L 391.0,129.6 L 395.5,135.5 L 400.0,141.3 L 404.5,146.8 L 409.0,152.1 L 413.5,157.2 L 418.0,161.9 L 422.5,166.4 L 427.0,170.5 L 431.5,174.3 L 436.0,177.9 L 440.5,181.1 L 445.0,184.0 L 449.5,186.7 L 454.0,189.1 L 458.5,191.2 L 463.0,193.1 L 467.5,194.8 L 472.0,196.3 L 476.5,197.6 L 481.0,198.7 L 485.5,199.7 L 490.0,200.6 L 494.5,201.3 L 499.0,201.9 L 503.5,202.5 L 508.0,202.9 L 512.5,203.3 L 517.0,203.6 L 521.5,203.9 L 526.0,204.1 L 530.5,204.3 L 535.0,204.4 L 539.5,204.5 L 544.0,204.6 L 548.5,204.7 L 553.0,204.8 L 557.5,204.8 L 562.0,204.9 L 566.5,204.9 L 571.0,204.9 L 575.5,204.9 L 580.0,204.9"/>
+  <line class="eje" x1="30" y1="205" x2="595" y2="205"/>
+  <line class="eje" x1="107.5" y1="205" x2="107.5" y2="211"/>
+  <line class="eje" x1="175.0" y1="205" x2="175.0" y2="211"/>
+  <line class="eje" x1="242.5" y1="205" x2="242.5" y2="211"/>
+  <line class="eje" x1="310.0" y1="205" x2="310.0" y2="211"/>
+  <line class="eje" x1="377.5" y1="205" x2="377.5" y2="211"/>
+  <line class="eje" x1="445.0" y1="205" x2="445.0" y2="211"/>
+  <line class="eje" x1="512.5" y1="205" x2="512.5" y2="211"/>
+  <text class="rotulo" x="62" y="224" text-anchor="middle">x (MB)</text>
+  <text class="rotulo" x="62" y="242" text-anchor="middle">z</text>
+  <line class="guia" x1="310" y1="50" x2="310" y2="205"/>
+  <text class="rotulo" x="310" y="224" text-anchor="middle">μ = 100</text>
+  <text class="rotulo" x="310" y="242" text-anchor="middle">z = 0</text>
+  <line class="corte" x1="421.0" y1="164.9" x2="421.0" y2="205"/>
+  <text class="rotulo" x="421.0" y="224" text-anchor="middle">106,58</text>
+  <text class="rotulo" x="421.0" y="242" text-anchor="middle">z = 1,645</text>
+  <text class="valor" x="250" y="170" text-anchor="middle">0,95</text>
+  <text class="valor" x="520" y="180" text-anchor="middle">0,05</text>
+</svg>
+          <p class="pd-pie">El límite 106,58 MB deja 0,95 a la izquierda; por encima queda solo el 5&nbsp;% de los archivos.</p>
+        </div>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta a</span>
+          <p>\(x = 106{,}58\) MB: con el modelo anterior, solo el 5&nbsp;% de los archivos supera ese tamaño.</p>
+        </div>
+
+        <span class="paso">Inciso b &mdash; Parámetro, distribución y grados de libertad</span>
+        <p>
+          El <strong>parámetro</strong> es el número que resume a <strong>toda la población</strong> y no
+          se conoce: el tamaño medio \(\mu\) de todos los archivos que genera el servicio con la compresión
+          nueva. El 102,5 no es el parámetro: es \(\bar{x}\), la estimación que sale de 16 archivos.
+        </p>
+        <p>La distribución sale de la regla de la cátedra (Unidad 8 &middot; Teoría, sección 3, &ldquo;Z o t: la regla&rdquo;):</p>
+        <div class="tabla-wrap">
+          <table class="t full">
+            <tr><th>Situación</th><th>Se usa</th><th>Con qué desvío</th></tr>
+            <tr><td>\(\sigma\) conocida (cualquier \(n\))</td><td>\(Z\)</td><td>\(\sigma\)</td></tr>
+            <tr><td>\(\sigma\) desconocida y \(n \geq 30\)</td><td>\(Z\)</td><td>\(S\)</td></tr>
+            <tr><td><strong>\(\sigma\) desconocida y \(n &lt; 30\)</strong></td><td><strong>\(t\) con \(\nu = n - 1\)</strong></td><td>\(S\)</td></tr>
+          </table>
+        </div>
+        <p>
+          Acá el enunciado dice que \(\sigma\) es desconocida y \(n = 16 &lt; 30\): última fila. El 4 MB
+          del modelo viejo no sirve, porque era el desvío <strong>antes</strong> del cambio; el 4 MB de la
+          muestra es \(S\). Al usar \(S\) en lugar de \(\sigma\), el estadístico ya no es una \(Z\) sino una
+          \(t\) de Student, que exige población normal (el enunciado lo da por supuesto). La \(t\) tiene una
+          forma distinta según el tamaño de la muestra, y se elige con los grados de libertad
+          \(\nu = n - 1 = 15\).
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta b</span>
+          <p>Parámetro: \(\mu\), el tamaño medio de todos los archivos con la compresión nueva. Población normal, \(\sigma\) desconocida y \(n = 16 &lt; 30\) &rarr; \(t\) de Student con \(\nu = 15\) grados de libertad.</p>
+        </div>
+
+        <span class="paso">Inciso c &mdash; Intervalo del 95&nbsp;%</span>
+        <div class="caja caja-formula">
+          <span class="caja-tit">Intervalo para \(\mu\) con \(\sigma\) desconocida y \(n &lt; 30\)</span>
+          <p>\[ \bar{x} \pm t_{(\alpha/2;\ \nu)}\,\frac{s}{\sqrt{n}} \]</p>
+        </div>
+        <ul>
+          <li><strong>Búsqueda en la tabla \(t\).</strong> Se lee al revés que la \(Z\): las filas son los
+            grados de libertad, las columnas el área que queda <strong>a la derecha</strong>, y el valor de
+            \(t\) está adentro. El 95&nbsp;% del medio deja \(1 - 0{,}95 = 0{,}05\) afuera, repartido en
+            dos colas: \(0{,}05/2 = 0{,}025\) en cada una. Fila \(\nu = 15\), columna 0,025 &rarr;
+            <strong>2,131</strong>. Con \(Z\) hubiera sido 1,96: la \(t\) da más porque es más ancha (es
+            el precio de no conocer \(\sigma\)).</li>
+          <li>Error estándar: \(s/\sqrt{n} = 4/\sqrt{16} = 4/4 = 1\) MB (cuánto varía \(\bar{x}\) de
+            muestra a muestra).</li>
+          <li>Error: \(E = 2{,}131 \cdot 1 = 2{,}131\) MB, lo que se resta y se suma a 102,5:
+            \(102{,}5 - 2{,}131 = 100{,}369\) y \(102{,}5 + 2{,}131 = 104{,}631\).</li>
+        </ul>
+        <p>
+          <strong>Interpretación.</strong> \(\mu\) es un número fijo que no se conoce; lo que cambia de
+          muestra en muestra es el intervalo. Si se tomaran muchas muestras de 16 archivos y con cada una
+          se armara un intervalo así, el 95&nbsp;% de esos intervalos atraparía a \(\mu\). Por eso se
+          dice &ldquo;con 95&nbsp;% de confianza&rdquo;.
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta c</span>
+          <p>\(IC_{95\%}(\mu) = (100{,}37\ ;\ 104{,}63)\) MB: con 95&nbsp;% de confianza, el tamaño medio con la compresión nueva está entre esos dos valores.</p>
+        </div>
+
+        <span class="paso">Inciso d &mdash; Prueba de hipótesis bilateral</span>
+        <p>
+          Lo que sostiene el equipo (&ldquo;sigue siendo 100&rdquo;) va en \(H_0\) con el igual:
+          \(H_0: \mu = 100\). El enunciado pide un contraste <strong>bilateral</strong>, así que \(H_1\) es
+          &ldquo;distinto&rdquo;, sin decir para qué lado: \(H_1: \mu \neq 100\). Es \(t\) por lo mismo que
+          en b.
+        </p>
+        <p>
+          El estadístico mide a cuántos errores estándar quedó \(\bar{x}\) del 100:
+          \(t = (102{,}5 - 100)/1 = 2{,}5\). La media de la muestra quedó 2,5 errores estándar por encima
+          del valor que afirma el equipo.
+        </p>
+        <p>
+          <strong>Valores críticos.</strong> Bilateral con \(\alpha = 0{,}05\): se reparte en las dos
+          colas, 0,025 en cada una. Es la misma búsqueda del inciso c: fila \(\nu = 15\), columna 0,025
+          &rarr; 2,131. Se rechaza \(H_0\) si \(t &lt; -2{,}131\) o \(t &gt; 2{,}131\). Como
+          \(2{,}5 &gt; 2{,}131\), se rechaza.
+        </p>
+        <p>El gráfico se arma en tres pasos.</p>
+        <p><strong>Paso 1 &mdash; La campana \(t\) con 15 grados de libertad.</strong>
+          Se parece a la \(Z\): centro en 0, simétrica, con la línea punteada en 0 como eje de simetría
+          (0,5 de área a cada lado). Es un poco más baja en el medio y con colas más gordas.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej4-t1">
+          <svg viewBox="0 0 620 255" role="img" aria-label="Paso 1: la campana t de Student con 15 grados de libertad, con el pico en 0 y una línea punteada en el centro" style="max-width:100%;height:auto">
+  <path class="campana" d="M 40,205 L 40.0,204.5 L 45.6,204.4 L 51.2,204.3 L 56.9,204.2 L 62.5,204.1 L 68.1,203.9 L 73.8,203.7 L 79.4,203.4 L 85.0,203.2 L 90.6,202.8 L 96.2,202.4 L 101.9,201.9 L 107.5,201.4 L 113.1,200.7 L 118.8,200.0 L 124.4,199.1 L 130.0,198.0 L 135.6,196.8 L 141.2,195.4 L 146.9,193.8 L 152.5,192.0 L 158.1,189.9 L 163.7,187.4 L 169.4,184.7 L 175.0,181.6 L 180.6,178.1 L 186.2,174.2 L 191.9,169.9 L 197.5,165.2 L 203.1,160.0 L 208.8,154.3 L 214.4,148.2 L 220.0,141.7 L 225.6,134.8 L 231.2,127.6 L 236.9,120.2 L 242.5,112.5 L 248.1,104.8 L 253.8,97.1 L 259.4,89.5 L 265.0,82.3 L 270.6,75.5 L 276.2,69.2 L 281.9,63.6 L 287.5,58.9 L 293.1,55.1 L 298.8,52.3 L 304.4,50.6 L 310.0,50.0 L 315.6,50.6 L 321.2,52.3 L 326.9,55.1 L 332.5,58.9 L 338.1,63.6 L 343.8,69.2 L 349.4,75.5 L 355.0,82.3 L 360.6,89.5 L 366.2,97.1 L 371.9,104.8 L 377.5,112.5 L 383.1,120.2 L 388.8,127.6 L 394.4,134.8 L 400.0,141.7 L 405.6,148.2 L 411.2,154.3 L 416.9,160.0 L 422.5,165.2 L 428.1,169.9 L 433.8,174.2 L 439.4,178.1 L 445.0,181.6 L 450.6,184.7 L 456.2,187.4 L 461.9,189.9 L 467.5,192.0 L 473.1,193.8 L 478.8,195.4 L 484.4,196.8 L 490.0,198.0 L 495.6,199.1 L 501.2,200.0 L 506.9,200.7 L 512.5,201.4 L 518.1,201.9 L 523.8,202.4 L 529.4,202.8 L 535.0,203.2 L 540.6,203.4 L 546.2,203.7 L 551.9,203.9 L 557.5,204.1 L 563.1,204.2 L 568.8,204.3 L 574.4,204.4 L 580.0,204.5 L 580,205 Z"/>
+  <line class="eje" x1="30" y1="205" x2="595" y2="205"/>
+  <line class="guia" x1="310" y1="50" x2="310" y2="205"/>
+  <text class="rotulo" x="310" y="228" text-anchor="middle">0</text>
+</svg>
+        </div>
+        <p><strong>Paso 2 &mdash; Los cortes y la región de rechazo.</strong>
+          Se levantan las líneas en \(-2{,}131\) y 2,131 (los de la tabla) y se sombrean las dos colas, de
+          0,025 cada una: es la región de rechazo. El medio, \(1 - 0{,}05 = 0{,}95\), es la zona de no
+          rechazo.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej4-t2">
+          <svg viewBox="0 0 620 255" role="img" aria-label="Paso 2: la campana t con los cortes en ±2,131 y las dos colas sombreadas, de área 0,025 cada una: la región de rechazo" style="max-width:100%;height:auto">
+  <defs><clipPath id="c-f1125-ej4-t2"><rect x="40" y="0" width="126.2" height="205"/><rect x="453.8" y="0" width="126.2" height="205"/></clipPath></defs>
+  <path class="campana" d="M 40,205 L 40.0,204.5 L 45.6,204.4 L 51.2,204.3 L 56.9,204.2 L 62.5,204.1 L 68.1,203.9 L 73.8,203.7 L 79.4,203.4 L 85.0,203.2 L 90.6,202.8 L 96.2,202.4 L 101.9,201.9 L 107.5,201.4 L 113.1,200.7 L 118.8,200.0 L 124.4,199.1 L 130.0,198.0 L 135.6,196.8 L 141.2,195.4 L 146.9,193.8 L 152.5,192.0 L 158.1,189.9 L 163.7,187.4 L 169.4,184.7 L 175.0,181.6 L 180.6,178.1 L 186.2,174.2 L 191.9,169.9 L 197.5,165.2 L 203.1,160.0 L 208.8,154.3 L 214.4,148.2 L 220.0,141.7 L 225.6,134.8 L 231.2,127.6 L 236.9,120.2 L 242.5,112.5 L 248.1,104.8 L 253.8,97.1 L 259.4,89.5 L 265.0,82.3 L 270.6,75.5 L 276.2,69.2 L 281.9,63.6 L 287.5,58.9 L 293.1,55.1 L 298.8,52.3 L 304.4,50.6 L 310.0,50.0 L 315.6,50.6 L 321.2,52.3 L 326.9,55.1 L 332.5,58.9 L 338.1,63.6 L 343.8,69.2 L 349.4,75.5 L 355.0,82.3 L 360.6,89.5 L 366.2,97.1 L 371.9,104.8 L 377.5,112.5 L 383.1,120.2 L 388.8,127.6 L 394.4,134.8 L 400.0,141.7 L 405.6,148.2 L 411.2,154.3 L 416.9,160.0 L 422.5,165.2 L 428.1,169.9 L 433.8,174.2 L 439.4,178.1 L 445.0,181.6 L 450.6,184.7 L 456.2,187.4 L 461.9,189.9 L 467.5,192.0 L 473.1,193.8 L 478.8,195.4 L 484.4,196.8 L 490.0,198.0 L 495.6,199.1 L 501.2,200.0 L 506.9,200.7 L 512.5,201.4 L 518.1,201.9 L 523.8,202.4 L 529.4,202.8 L 535.0,203.2 L 540.6,203.4 L 546.2,203.7 L 551.9,203.9 L 557.5,204.1 L 563.1,204.2 L 568.8,204.3 L 574.4,204.4 L 580.0,204.5 L 580,205 Z"/>
+  <path class="area" clip-path="url(#c-f1125-ej4-t2)" d="M 40,205 L 40.0,204.5 L 45.6,204.4 L 51.2,204.3 L 56.9,204.2 L 62.5,204.1 L 68.1,203.9 L 73.8,203.7 L 79.4,203.4 L 85.0,203.2 L 90.6,202.8 L 96.2,202.4 L 101.9,201.9 L 107.5,201.4 L 113.1,200.7 L 118.8,200.0 L 124.4,199.1 L 130.0,198.0 L 135.6,196.8 L 141.2,195.4 L 146.9,193.8 L 152.5,192.0 L 158.1,189.9 L 163.7,187.4 L 169.4,184.7 L 175.0,181.6 L 180.6,178.1 L 186.2,174.2 L 191.9,169.9 L 197.5,165.2 L 203.1,160.0 L 208.8,154.3 L 214.4,148.2 L 220.0,141.7 L 225.6,134.8 L 231.2,127.6 L 236.9,120.2 L 242.5,112.5 L 248.1,104.8 L 253.8,97.1 L 259.4,89.5 L 265.0,82.3 L 270.6,75.5 L 276.2,69.2 L 281.9,63.6 L 287.5,58.9 L 293.1,55.1 L 298.8,52.3 L 304.4,50.6 L 310.0,50.0 L 315.6,50.6 L 321.2,52.3 L 326.9,55.1 L 332.5,58.9 L 338.1,63.6 L 343.8,69.2 L 349.4,75.5 L 355.0,82.3 L 360.6,89.5 L 366.2,97.1 L 371.9,104.8 L 377.5,112.5 L 383.1,120.2 L 388.8,127.6 L 394.4,134.8 L 400.0,141.7 L 405.6,148.2 L 411.2,154.3 L 416.9,160.0 L 422.5,165.2 L 428.1,169.9 L 433.8,174.2 L 439.4,178.1 L 445.0,181.6 L 450.6,184.7 L 456.2,187.4 L 461.9,189.9 L 467.5,192.0 L 473.1,193.8 L 478.8,195.4 L 484.4,196.8 L 490.0,198.0 L 495.6,199.1 L 501.2,200.0 L 506.9,200.7 L 512.5,201.4 L 518.1,201.9 L 523.8,202.4 L 529.4,202.8 L 535.0,203.2 L 540.6,203.4 L 546.2,203.7 L 551.9,203.9 L 557.5,204.1 L 563.1,204.2 L 568.8,204.3 L 574.4,204.4 L 580.0,204.5 L 580,205 Z"/>
+  <line class="eje" x1="30" y1="205" x2="595" y2="205"/>
+  <line class="guia" x1="310" y1="50" x2="310" y2="205"/>
+  <text class="rotulo" x="310" y="228" text-anchor="middle">0</text>
+  <line class="corte" x1="166.2" y1="186.3" x2="166.2" y2="205"/>
+  <text class="rotulo" x="166.2" y="228" text-anchor="middle">−2,131</text>
+  <text class="valor" x="104.2" y="168" text-anchor="middle">rechazo</text>
+  <text class="rotulo" x="104.2" y="148" text-anchor="middle">área 0,025</text>
+  <line class="corte" x1="453.8" y1="186.3" x2="453.8" y2="205"/>
+  <text class="rotulo" x="453.8" y="228" text-anchor="middle">2,131</text>
+  <text class="valor" x="515.8" y="168" text-anchor="middle">rechazo</text>
+  <text class="rotulo" x="515.8" y="148" text-anchor="middle">área 0,025</text>
+  <text class="rotulo" x="310" y="28" text-anchor="middle">zona de no rechazo de H₀</text>
+</svg>
+        </div>
+        <p><strong>Paso 3 &mdash; Ubicar el estadístico.</strong>
+          \(t = 2{,}5\) se marca con un punto sobre el eje: un poco más allá de 2,131, adentro de la cola
+          derecha sombreada.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej4-d">
+          <svg viewBox="0 0 620 255" role="img" aria-label="Campana t de Student con 15 grados de libertad; región de rechazo en las dos colas desde ±2,131; el estadístico t = 2,5 marcado sobre el eje, dentro de la cola derecha" style="max-width:100%;height:auto">
+  <defs><clipPath id="c-f1125-ej4-d"><rect x="40" y="0" width="126.2" height="205"/><rect x="453.8" y="0" width="126.2" height="205"/></clipPath></defs>
+  <path class="campana" d="M 40,205 L 40.0,204.5 L 45.6,204.4 L 51.2,204.3 L 56.9,204.2 L 62.5,204.1 L 68.1,203.9 L 73.8,203.7 L 79.4,203.4 L 85.0,203.2 L 90.6,202.8 L 96.2,202.4 L 101.9,201.9 L 107.5,201.4 L 113.1,200.7 L 118.8,200.0 L 124.4,199.1 L 130.0,198.0 L 135.6,196.8 L 141.2,195.4 L 146.9,193.8 L 152.5,192.0 L 158.1,189.9 L 163.7,187.4 L 169.4,184.7 L 175.0,181.6 L 180.6,178.1 L 186.2,174.2 L 191.9,169.9 L 197.5,165.2 L 203.1,160.0 L 208.8,154.3 L 214.4,148.2 L 220.0,141.7 L 225.6,134.8 L 231.2,127.6 L 236.9,120.2 L 242.5,112.5 L 248.1,104.8 L 253.8,97.1 L 259.4,89.5 L 265.0,82.3 L 270.6,75.5 L 276.2,69.2 L 281.9,63.6 L 287.5,58.9 L 293.1,55.1 L 298.8,52.3 L 304.4,50.6 L 310.0,50.0 L 315.6,50.6 L 321.2,52.3 L 326.9,55.1 L 332.5,58.9 L 338.1,63.6 L 343.8,69.2 L 349.4,75.5 L 355.0,82.3 L 360.6,89.5 L 366.2,97.1 L 371.9,104.8 L 377.5,112.5 L 383.1,120.2 L 388.8,127.6 L 394.4,134.8 L 400.0,141.7 L 405.6,148.2 L 411.2,154.3 L 416.9,160.0 L 422.5,165.2 L 428.1,169.9 L 433.8,174.2 L 439.4,178.1 L 445.0,181.6 L 450.6,184.7 L 456.2,187.4 L 461.9,189.9 L 467.5,192.0 L 473.1,193.8 L 478.8,195.4 L 484.4,196.8 L 490.0,198.0 L 495.6,199.1 L 501.2,200.0 L 506.9,200.7 L 512.5,201.4 L 518.1,201.9 L 523.8,202.4 L 529.4,202.8 L 535.0,203.2 L 540.6,203.4 L 546.2,203.7 L 551.9,203.9 L 557.5,204.1 L 563.1,204.2 L 568.8,204.3 L 574.4,204.4 L 580.0,204.5 L 580,205 Z"/>
+  <path class="area" clip-path="url(#c-f1125-ej4-d)" d="M 40,205 L 40.0,204.5 L 45.6,204.4 L 51.2,204.3 L 56.9,204.2 L 62.5,204.1 L 68.1,203.9 L 73.8,203.7 L 79.4,203.4 L 85.0,203.2 L 90.6,202.8 L 96.2,202.4 L 101.9,201.9 L 107.5,201.4 L 113.1,200.7 L 118.8,200.0 L 124.4,199.1 L 130.0,198.0 L 135.6,196.8 L 141.2,195.4 L 146.9,193.8 L 152.5,192.0 L 158.1,189.9 L 163.7,187.4 L 169.4,184.7 L 175.0,181.6 L 180.6,178.1 L 186.2,174.2 L 191.9,169.9 L 197.5,165.2 L 203.1,160.0 L 208.8,154.3 L 214.4,148.2 L 220.0,141.7 L 225.6,134.8 L 231.2,127.6 L 236.9,120.2 L 242.5,112.5 L 248.1,104.8 L 253.8,97.1 L 259.4,89.5 L 265.0,82.3 L 270.6,75.5 L 276.2,69.2 L 281.9,63.6 L 287.5,58.9 L 293.1,55.1 L 298.8,52.3 L 304.4,50.6 L 310.0,50.0 L 315.6,50.6 L 321.2,52.3 L 326.9,55.1 L 332.5,58.9 L 338.1,63.6 L 343.8,69.2 L 349.4,75.5 L 355.0,82.3 L 360.6,89.5 L 366.2,97.1 L 371.9,104.8 L 377.5,112.5 L 383.1,120.2 L 388.8,127.6 L 394.4,134.8 L 400.0,141.7 L 405.6,148.2 L 411.2,154.3 L 416.9,160.0 L 422.5,165.2 L 428.1,169.9 L 433.8,174.2 L 439.4,178.1 L 445.0,181.6 L 450.6,184.7 L 456.2,187.4 L 461.9,189.9 L 467.5,192.0 L 473.1,193.8 L 478.8,195.4 L 484.4,196.8 L 490.0,198.0 L 495.6,199.1 L 501.2,200.0 L 506.9,200.7 L 512.5,201.4 L 518.1,201.9 L 523.8,202.4 L 529.4,202.8 L 535.0,203.2 L 540.6,203.4 L 546.2,203.7 L 551.9,203.9 L 557.5,204.1 L 563.1,204.2 L 568.8,204.3 L 574.4,204.4 L 580.0,204.5 L 580,205 Z"/>
+  <line class="eje" x1="30" y1="205" x2="595" y2="205"/>
+  <line class="guia" x1="310" y1="50" x2="310" y2="205"/>
+  <text class="rotulo" x="310" y="228" text-anchor="middle">0</text>
+  <line class="corte" x1="166.2" y1="186.3" x2="166.2" y2="205"/>
+  <text class="rotulo" x="166.2" y="228" text-anchor="middle">−2,131</text>
+  <text class="valor" x="104.2" y="168" text-anchor="middle">rechazo</text>
+  <text class="rotulo" x="104.2" y="148" text-anchor="middle">área 0,025</text>
+  <line class="corte" x1="453.8" y1="186.3" x2="453.8" y2="205"/>
+  <text class="rotulo" x="453.8" y="228" text-anchor="middle">2,131</text>
+  <text class="valor" x="515.8" y="168" text-anchor="middle">rechazo</text>
+  <text class="rotulo" x="515.8" y="148" text-anchor="middle">área 0,025</text>
+  <text class="rotulo" x="310" y="28" text-anchor="middle">zona de no rechazo de H₀</text>
+  <circle class="punto" cx="478.8" cy="205" r="5"/>
+  <text class="rotulo" x="478.8" y="246" text-anchor="middle">t = 2,5</text>
+</svg>
+          <p class="pd-pie">El \(t\) de la muestra cae en la región de rechazo de la derecha, más allá de 2,131.</p>
+        </div>
+        <p>
+          <strong>Con el intervalo</strong> (Unidad 9 &middot; Teoría, sección 8): con los mismos datos, la
+          misma \(t\) y \(\alpha = 1 - 0{,}95\), la prueba bilateral rechaza \(H_0\) justo cuando \(\mu_0\)
+          queda <strong>afuera</strong> del intervalo. 100 queda afuera de \((100{,}37\ ;\ 104{,}63)\), por
+          debajo: se rechaza. Los dos caminos dicen lo mismo; el enunciado deja usar cualquiera.
+        </p>
+        <p>
+          <strong>Control con el valor \(p\)</strong> (Unidad 9 &middot; Teoría, sección 7: El valor
+          \(p\)). En la fila 15 de la tabla \(t\), 2,5 queda entre 2,131 (columna 0,025) y 2,602 (columna
+          0,01): el área a la derecha de 2,5 está entre 0,01 y 0,025. Por ser bilateral se multiplica por 2:
+          \(0{,}02 &lt; p &lt; 0{,}05\). Con computadora, \(p = 2 \cdot P(T &gt; 2{,}5) \approx 0{,}024\).
+          Es menor que 0,05: se rechaza, igual.
+        </p>
+        <p>
+          <strong>¿Cambió o aumentó?</strong> La prueba bilateral solo dice que la media
+          <strong>cambió</strong>. Para qué lado lo dicen los datos: \(\bar{x} = 102{,}5\) quedó por encima de
+          100 y todo el intervalo está por encima de 100, así que el cambio es un aumento.
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta d</span>
+          <p>\(H_0: \mu = 100\) vs \(H_1: \mu \neq 100\), \(\alpha = 0{,}05\); \(t = 2{,}5 &gt; 2{,}131\) (y 100 queda fuera del intervalo): se rechaza \(H_0\). Hay evidencia de que el tamaño medio cambió con la compresión nueva; los datos indican que aumentó.</p>
+        </div>
+
+        <h4>Parecido en la guía</h4>
+        <p>
+          Inciso a: Unidad 6 &middot; Teoría, sección 4, Ejemplo 2 (<em>Pilas</em>, inciso c) y el Final
+          29/07/2026, ejercicio 2 c (percentil 98). Incisos c y d: Unidad 8 &middot; Teoría, sección 3,
+          Ejemplo 2 (\(t\) con \(n = 16\), \(\nu = 15\)); Unidad 9 &middot; Teoría, sección 7, Ejemplo 4
+          (<em>baterías</em>, bilateral con \(t\) y \(\nu = 15\)), y el Final 26/11/2025, ejercicio 3
+          (intervalo y prueba con \(t\)).
+        </p>
+
+        <div class="caja caja-ojo">
+          <span class="caja-tit">Las trampas de este ejercicio</span>
+          <ul>
+            <li>Hay dos &ldquo;4 MB&rdquo;: en a es \(\sigma\) del modelo viejo (va \(Z\)); en c y d es \(S\) de la muestra nueva (va \(t\)). No se mezclan.</li>
+            <li>&ldquo;Por encima solo el 5&nbsp;%&rdquo; es la cola derecha: en la tabla se busca 0,95, no 0,05. Con 0,05 sale \(z = -1{,}645\) y \(x = 93{,}42\), el límite de abajo.</li>
+            <li>Con \(\sigma\) desconocida y \(n = 16\) va \(t\): con 1,96 el intervalo daría \((100{,}54\ ;\ 104{,}46)\), con el método equivocado.</li>
+            <li>Bilateral al 5&nbsp;%: columna 0,025 (2,131), no 0,05 (1,753).</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>

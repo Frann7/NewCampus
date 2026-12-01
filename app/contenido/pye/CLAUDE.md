@@ -62,8 +62,8 @@ solo lo propio de PyE. Si se toca el banco de preguntas: `evaluacion/preguntas/F
 ## Pendientes e ideas
 
 - **Paso a paso en todos los gráficos y búsquedas en tabla** (pedido de Fran, 20/11/2026; regla en
-  `docs/contenido.md`). Hechos los 4 finales (modelo: Final 29/07/2026, ej. 1 b; cada final tiene
-  su `fuentes/pye/graficos_final_*.py`). Falta el resto: Parciales, Práctica y Teoría de U1 a U9
+  `docs/contenido.md`). Hechos los 5 finales (modelo: Final 29/07/2026, ej. 1 b; cada final tiene
+  su `fuentes/pye/graficos_final_*.py`; el del 25/11/2026, uno por ejercicio). Falta el resto: Parciales, Práctica y Teoría de U1 a U9
   (~140 gráficos y las lecturas de tabla Z/t/binomial).
 
 - Banco de autoevaluación de U1 a U3 (no está hecho). La práctica de U2 no tiene marcas de examen.

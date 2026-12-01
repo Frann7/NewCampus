@@ -113,8 +113,9 @@ rioplatense con voseo) y **mantenedor** del campus (código, contenido, commits)
   autoevaluación de U1 a U3 y U9. La guía de estudio del final (con casillas) está en
   `SISTEMAS 3\PYE\Plan del final de PyE.html`, fuera del repo. **Rinde el final el 9/12/2026**
   (2 h por día y un finde; plan por sesiones dado en el chat el 30/11: Normal, Bayes, densidad,
-  conjunta, IC + PH, simulacros). Va a pasar el final del 25/11/2026: cargarlo resuelto con el
-  formato de la hoja. Apuntes de un compañero (temas 1 a 6, integradores, demostraciones) en
+  conjunta, IC + PH, simulacros; en `SISTEMAS 3\PYE\Plan al 9-12 de PyE.html`, ajustado con el
+  final del 25/11/2026, que ya está cargado resuelto: 5 ejercicios, con conteo, discreta desde F,
+  probabilidad total al revés, Normal + IC + PH y diagrama de caja). Apuntes de un compañero (temas 1 a 6, integradores, demostraciones) en
   `SISTEMAS 3\PYE\Final Prob - Teoria.md` y `Final Prob - Practica.md`, fuera del repo. En Parciales están la primera parte del 4/11
   resuelta y en Práctica un recuperatorio probable de 21 preguntas (diapositivas de Estimación
   parte 1 y 2). Cargada la U8 (teoría,

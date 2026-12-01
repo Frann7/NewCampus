@@ -1,0 +1,580 @@
+<!-- ==================== EJERCICIO 2 ==================== -->
+<section class="parcial-ej">
+  <div class="parcial-ej-cab">
+    <h2>Ejercicio 2</h2>
+    <span class="parcial-pts">22 puntos</span>
+    <span class="parcial-tema">Unidades 3 y 1 &middot; Variable discreta desde su acumulada y probabilidad condicional</span>
+  </div>
+
+  <p>
+    Sea \(X\) el número de reintentos que necesita una aplicación para sincronizar un archivo. Sus
+    únicos valores posibles son 0, 1, 2 y 3. Se conocen estos valores de su función acumulada
+    \(F(x) = P(X \leq x)\).
+  </p>
+
+  <div class="tabla-wrap">
+    <table class="t parcial-tabla">
+      <tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+      <tr><th>\(F(x)\)</th><td>0,10</td><td>0,35</td><td>0,75</td><td></td></tr>
+    </table>
+  </div>
+
+  <ol class="parcial-incisos">
+    <li>
+      Complete la tabla y reconstruya la función de probabilidad \(f(x) = P(X = x)\). Explique cómo
+      obtuvo los valores de \(f\) a partir de \(F\).
+    </li>
+    <li>
+      Si un archivo necesitó al menos un reintento, ¿cuál es la probabilidad de que haya necesitado
+      exactamente dos?
+    </li>
+    <li>Grafique \(f\) y \(F\). Explique cómo se relaciona la altura de cada salto de \(F\) con \(f\).</li>
+  </ol>
+
+  <div class="parcial-extras">
+    <details class="parcial-desp pd-resultados">
+      <summary>
+        <span class="pd-icono">&#10003;</span>
+        <span class="pd-txt"><b>Resultados</b><small>Lo que va en la hoja, inciso por inciso</small></span>
+      </summary>
+      <div class="pd-cuerpo">
+        <p><strong>Planteo:</strong> \(X\): número de reintentos que necesita la aplicación para sincronizar un archivo &rarr; v.a. discreta, \(x = 0, 1, 2, 3\)</p>
+
+        <span class="paso">a)</span>
+        <p>\[ F(3) = P(X \leq 3) = 1 \]</p>
+        <p>(3 es el mayor valor posible: \(X \leq 3\) es seguro.)</p>
+        <p>\[ f(x) = P(X = x) = F(x) - F(x - 1) \qquad f(0) = F(0) \]</p>
+        <p>\[ f(0) = F(0) = 0{,}10 \]</p>
+        <p>\[ f(1) = F(1) - F(0) = 0{,}35 - 0{,}10 = 0{,}25 \]</p>
+        <p>\[ f(2) = F(2) - F(1) = 0{,}75 - 0{,}35 = 0{,}40 \]</p>
+        <p>\[ f(3) = F(3) - F(2) = 1 - 0{,}75 = 0{,}25 \]</p>
+        <p>Control: \(f(x) \geq 0\) y \(\sum_{\forall x} f(x) = 0{,}10 + 0{,}25 + 0{,}40 + 0{,}25 = 1\) ✓</p>
+        <div class="tabla-wrap">
+          <table class="t">
+            <tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+            <tr><th>\(F(x)\)</th><td>0,10</td><td>0,35</td><td>0,75</td><td>1</td></tr>
+            <tr><th>\(f(x)\)</th><td>0,10</td><td>0,25</td><td>0,40</td><td>0,25</td></tr>
+          </table>
+        </div>
+        <p>\[ F(x) = \begin{cases} 0 &amp; x &lt; 0 \\ 0{,}10 &amp; 0 \leq x &lt; 1 \\ 0{,}35 &amp; 1 \leq x &lt; 2 \\ 0{,}75 &amp; 2 \leq x &lt; 3 \\ 1 &amp; x \geq 3 \end{cases} \]</p>
+        <p>
+          <strong>Explicación:</strong> \(F(x) = P(X \leq x)\) junta la probabilidad de todos los valores
+          hasta \(x\). Si a \(F(x)\) le resto la acumulada del valor anterior, \(F(x - 1)\), queda solo la
+          probabilidad del valor \(x\): \(f(x) = F(x) - F(x - 1)\). Para el primer valor no hay nada antes,
+          así que \(f(0) = F(0)\). \(F(3) = 1\) porque 3 es el último valor posible.
+        </p>
+        <p><strong>Rta.:</strong> \(F(3) = 1\). La función de probabilidad es \(f(0) = 0{,}10\), \(f(1) = 0{,}25\), \(f(2) = 0{,}40\) y \(f(3) = 0{,}25\): lo más probable es que la sincronización necesite 2 reintentos.</p>
+
+        <span class="paso">b)</span>
+        <p>\[ P(B/A) = \frac{P(A \cap B)}{P(A)} \]</p>
+        <p>\(A\): necesitó al menos un reintento \((X \geq 1)\) &middot; \(B\): necesitó exactamente dos \((X = 2)\)</p>
+        <p>\[ P(X = 2 \mid X \geq 1) = \frac{P(X = 2 \,\cap\, X \geq 1)}{P(X \geq 1)} = \frac{P(X = 2)}{1 - P(X \leq 0)} = \frac{f(2)}{1 - F(0)} = \frac{0{,}40}{1 - 0{,}10} = \frac{0{,}40}{0{,}90} = \frac{4}{9} \approx 0{,}4444 \]</p>
+        <p><strong>Rta.:</strong> Si un archivo necesitó al menos un reintento, la probabilidad de que haya necesitado exactamente dos es 0,4444 (44,44&nbsp;%).</p>
+
+        <span class="paso">c)</span>
+        <p>Gráfico de \(f(x)\): un bastón en cada valor de \(X\), de altura \(f(x)\).</p>
+        <div class="pd-grafico" data-g="f1125-ej2-f">
+          <svg viewBox="0 0 620 260" role="img" aria-label="Gráfico de bastones de f(x): alturas 0,10; 0,25; 0,40 y 0,25 en x = 0, 1, 2 y 3">
+  <line class="eje" x1="50" y1="215" x2="590" y2="215"/>
+  <line class="eje" x1="50" y1="215" x2="50" y2="30"/>
+  <line class="guia" x1="50" y1="175" x2="580" y2="175"/>
+  <text class="rotulo" x="42" y="179" text-anchor="end">0,1</text>
+  <line class="guia" x1="50" y1="135" x2="580" y2="135"/>
+  <text class="rotulo" x="42" y="139" text-anchor="end">0,2</text>
+  <line class="guia" x1="50" y1="95" x2="580" y2="95"/>
+  <text class="rotulo" x="42" y="99" text-anchor="end">0,3</text>
+  <line class="guia" x1="50" y1="55" x2="580" y2="55"/>
+  <text class="rotulo" x="42" y="59" text-anchor="end">0,4</text>
+  <text class="rotulo" x="42" y="30" text-anchor="end">f(x)</text>
+  <line class="eje" x1="110" y1="215" x2="110" y2="221"/>
+  <text class="rotulo" x="110" y="236" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="236" text-anchor="middle">1</text>
+  <line class="eje" x1="370" y1="215" x2="370" y2="221"/>
+  <text class="rotulo" x="370" y="236" text-anchor="middle">2</text>
+  <line class="eje" x1="500" y1="215" x2="500" y2="221"/>
+  <text class="rotulo" x="500" y="236" text-anchor="middle">3</text>
+  <text class="rotulo" x="590" y="236" text-anchor="middle">x</text>
+  <line class="corte" style="stroke-width:6" x1="110" y1="215" x2="110" y2="175"/>
+  <line class="corte" style="stroke-width:6" x1="240" y1="215" x2="240" y2="115"/>
+  <line class="corte" style="stroke-width:6" x1="370" y1="215" x2="370" y2="55"/>
+  <line class="corte" style="stroke-width:6" x1="500" y1="215" x2="500" y2="115"/>
+  <text class="valor" x="110" y="166.5" text-anchor="middle">0,10</text>
+  <text class="valor" x="240" y="106.5" text-anchor="middle">0,25</text>
+  <text class="valor" x="370" y="46.5" text-anchor="middle">0,40</text>
+  <text class="valor" x="500" y="106.5" text-anchor="middle">0,25</text>
+</svg>
+        </div>
+        <p>Gráfico de \(F(x)\): una escalera; punto lleno en el valor que toma \(F\), punto vacío en el que deja atrás.</p>
+        <div class="pd-grafico" data-g="f1125-ej2-F">
+          <svg viewBox="0 0 620 260" role="img" aria-label="Gráfico en escalera de F(x): 0 antes de 0, luego 0,10; 0,35; 0,75 y 1 desde x = 3, con punto lleno arriba y vacío abajo en cada salto">
+  <line class="eje" x1="30" y1="215" x2="600" y2="215"/>
+  <line class="eje" x1="60" y1="222" x2="60" y2="30"/>
+  <line class="guia" x1="60" y1="45" x2="590" y2="45"/>
+  <text class="rotulo" x="52" y="49" text-anchor="end">1</text>
+  <text class="rotulo" x="68" y="34">F(x)</text>
+  <line class="eje" x1="130" y1="215" x2="130" y2="221"/>
+  <text class="rotulo" x="130" y="238" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="238" text-anchor="middle">1</text>
+  <line class="eje" x1="350" y1="215" x2="350" y2="221"/>
+  <text class="rotulo" x="350" y="238" text-anchor="middle">2</text>
+  <line class="eje" x1="460" y1="215" x2="460" y2="221"/>
+  <text class="rotulo" x="460" y="238" text-anchor="middle">3</text>
+  <text class="rotulo" x="605" y="238" text-anchor="middle">x</text>
+  <line class="corte" style="stroke-width:3" x1="30" y1="215" x2="130" y2="215"/>
+  <line class="corte" style="stroke-width:3" x1="130" y1="198" x2="240" y2="198"/>
+  <line class="corte" style="stroke-width:3" x1="240" y1="155.5" x2="350" y2="155.5"/>
+  <line class="corte" style="stroke-width:3" x1="350" y1="87.5" x2="460" y2="87.5"/>
+  <line class="corte" style="stroke-width:3" x1="460" y1="45" x2="590" y2="45"/>
+  <text class="valor" x="185" y="189.5" text-anchor="middle">0,10</text>
+  <text class="valor" x="295" y="147" text-anchor="middle">0,35</text>
+  <text class="valor" x="405" y="79" text-anchor="middle">0,75</text>
+  <circle class="campana" style="stroke-width:2" cx="130" cy="215" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="240" cy="198" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="350" cy="155.5" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="460" cy="87.5" r="4"/>
+  <circle class="punto" cx="130" cy="198" r="4.5"/>
+  <circle class="punto" cx="240" cy="155.5" r="4.5"/>
+  <circle class="punto" cx="350" cy="87.5" r="4.5"/>
+  <circle class="punto" cx="460" cy="45" r="4.5"/>
+</svg>
+        </div>
+        <p>
+          <strong>Explicación:</strong> \(F\) es escalonada: vale 0 antes de 0, es constante entre dos
+          valores posibles y salta en \(x = 0, 1, 2\) y 3; desde 3 vale 1. La altura del salto de \(F\) en
+          cada valor \(x\) es \(f(x)\), porque \(F(x) - F(x - 1) = f(x)\): saltos de 0,10 en 0; 0,25 en 1;
+          0,40 en 2 y 0,25 en 3. Entre valores \(f = 0\) y \(F\) no salta. Los saltos suman 1.
+        </p>
+        <p><strong>Rta.:</strong> \(f\) son cuatro bastones de alturas 0,10; 0,25; 0,40 y 0,25; \(F\) es una escalera de 0 a 1 y cada salto mide exactamente el \(f(x)\) de ese valor (el salto más alto, en 2, es el bastón más alto).</p>
+      </div>
+    </details>
+
+    <details class="parcial-desp pd-explicacion">
+      <summary>
+        <span class="pd-icono">&#9998;</span>
+        <span class="pd-txt"><b>Explicación detallada</b><small>Tema, desarme del enunciado, resolución paso a paso y trampas</small></span>
+      </summary>
+      <div class="pd-cuerpo">
+
+        <h4>¿De qué tema es?</h4>
+        <p>
+          <strong>Unidad 3</strong>: función de probabilidad de una variable discreta, su acumulada y los
+          dos gráficos, pero al revés de lo común: dan \(F\) y piden \(f\). El inciso b es una
+          <strong>probabilidad condicional</strong> (Unidad 1). Teoría: Unidad 3 &middot; Teoría, sección 2:
+          Función de probabilidad de una variable discreta; Unidad 3 &middot; Teoría, sección 3: Función de
+          distribución acumulada de una discreta (sobre todo &ldquo;El gráfico: una escalera&rdquo;), y
+          Unidad 1 &middot; Teoría, sección 7: Probabilidad condicional.
+        </p>
+
+        <h4>Desarme del enunciado</h4>
+        <div class="tabla-wrap">
+          <table class="t full">
+            <tr><th>Frase</th><th>Qué significa</th><th>La cuenta</th><th>A dónde va</th></tr>
+            <tr><td>&ldquo;número de reintentos&rdquo;, &ldquo;únicos valores posibles 0, 1, 2 y 3&rdquo;</td><td>\(X\) cuenta: discreta, con cuatro valores</td><td>&mdash;</td><td>bastones y escalera</td></tr>
+            <tr><td>&ldquo;\(F(x) = P(X \leq x)\)&rdquo;</td><td>lo que dan es la acumulada, no \(f\)</td><td>&mdash;</td><td>la tabla del enunciado</td></tr>
+            <tr><td>&ldquo;Complete la tabla&rdquo;</td><td>falta \(F(3)\)</td><td>\(P(X \leq 3) = 1\)</td><td>a</td></tr>
+            <tr><td>&ldquo;reconstruya \(f(x)\)&rdquo;</td><td>sacar la probabilidad de cada valor</td><td>\(F(x) - F(x - 1)\)</td><td>a</td></tr>
+            <tr><td>&ldquo;Si un archivo necesitó al menos un reintento&rdquo;</td><td>dato que ya se sabe: la condición, \(X \geq 1\)</td><td>\(1 - F(0) = 0{,}90\)</td><td>denominador de b</td></tr>
+            <tr><td>&ldquo;exactamente dos&rdquo;</td><td>lo que se pregunta: \(X = 2\)</td><td>\(f(2) = 0{,}40\)</td><td>numerador de b</td></tr>
+            <tr><td>&ldquo;altura de cada salto de \(F\)&rdquo;</td><td>cuánto sube la escalera en cada valor</td><td>\(F(x) - F(x - 1)\)</td><td>c</td></tr>
+          </table>
+        </div>
+
+        <span class="paso">Inciso a &mdash; Completar la tabla y sacar \(f\)</span>
+        <p>
+          <strong>El casillero vacío.</strong> \(F(3) = P(X \leq 3)\) es la probabilidad de que la
+          aplicación necesite 3 reintentos o menos. Como 3 es el valor más grande que puede tomar \(X\),
+          eso pasa siempre: \(F(3) = 1\). Es la regla de la escalera: desde el último valor en adelante,
+          \(F\) vale 1.
+        </p>
+        <p>
+          <strong>De \(F\) a \(f\).</strong> La acumulada es una suma corrida: cada \(F\) es la anterior más
+          la \(f\) nueva. Por ejemplo, \(F(2) = f(0) + f(1) + f(2)\) y \(F(1) = f(0) + f(1)\). Si se restan,
+          se cancela todo lo repetido y queda solo \(f(2)\):
+        </p>
+        <p>\[ F(2) - F(1) = \big[f(0) + f(1) + f(2)\big] - \big[f(0) + f(1)\big] = f(2) \]</p>
+        <p>
+          Eso vale para cualquier valor: \(f(x) = F(x) - F(x - 1)\), donde \(x - 1\) es el valor anterior
+          (acá los valores son enteros seguidos). El primero no tiene anterior (\(F\) vale 0 antes de 0),
+          así que \(f(0) = F(0)\). Cada fila es restar dos casilleros vecinos de la tabla:
+        </p>
+        <div class="tabla-wrap">
+          <table class="t">
+            <tr><th>\(x\)</th><th>\(F(x)\)</th><th>La cuenta</th><th>\(f(x)\)</th><th>Qué significa</th></tr>
+            <tr><td>0</td><td>0,10</td><td>\(F(0) = 0{,}10\) (no hay anterior)</td><td>0,10</td><td>sincroniza de una, sin reintentos</td></tr>
+            <tr><td>1</td><td>0,35</td><td>\(F(1) - F(0) = 0{,}35 - 0{,}10\)</td><td>0,25</td><td>exactamente 1 reintento</td></tr>
+            <tr><td>2</td><td>0,75</td><td>\(F(2) - F(1) = 0{,}75 - 0{,}35\)</td><td>0,40</td><td>exactamente 2: el valor más probable</td></tr>
+            <tr><td>3</td><td>1 (completado)</td><td>\(F(3) - F(2) = 1 - 0{,}75\)</td><td>0,25</td><td>exactamente 3</td></tr>
+          </table>
+        </div>
+        <p>
+          Control: las cuatro \(f\) son positivas y suman \(0{,}10 + 0{,}25 + 0{,}40 + 0{,}25 = 1\), así que
+          es una función de probabilidad (Unidad 3 &middot; Teoría, sección 2). Y vuelta atrás: sumando las
+          \(f\) de a una se recupera la tabla del enunciado (0,10; 0,35; 0,75; 1).
+        </p>
+        <p>
+          La acumulada completa va por tramos, porque está definida para cualquier número real: por
+          ejemplo, \(F(1{,}5) = P(X \leq 1{,}5) = P(X \leq 1) = 0{,}35\) (no hay &ldquo;1,5 reintentos&rdquo;).
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta a</span>
+          <p>\(F(3) = 1\); \(f(0) = 0{,}10\), \(f(1) = 0{,}25\), \(f(2) = 0{,}40\), \(f(3) = 0{,}25\), cada una restando la acumulada del valor anterior.</p>
+        </div>
+
+        <span class="paso">Inciso b &mdash; Probabilidad condicional</span>
+        <p>
+          &ldquo;Si un archivo necesitó al menos un reintento&rdquo; es algo que <strong>ya se sabe</strong>:
+          es la condición. Va a la derecha de la barra y al denominador:
+        </p>
+        <p>\[ P(B/A) = \frac{P(A \cap B)}{P(A)} \]</p>
+        <ul>
+          <li><strong>Lo que se pregunta</strong>, \(B\): \(X = 2\).</li>
+          <li><strong>La condición</strong>, \(A\): \(X \geq 1\) (1, 2 o 3 reintentos).</li>
+          <li>
+            <strong>Los dos a la vez</strong>, \(A \cap B\): &ldquo;\(X = 2\) y \(X \geq 1\)&rdquo; es
+            simplemente \(X = 2\), porque 2 ya es mayor o igual que 1. Por eso el numerador es \(f(2) = 0{,}40\).
+          </li>
+          <li>
+            <strong>La condición</strong>: \(P(X \geq 1)\) es lo contrario de \(X = 0\), así que
+            \(P(X \geq 1) = 1 - F(0) = 1 - 0{,}10 = 0{,}90\). Control sumando directo:
+            \(0{,}25 + 0{,}40 + 0{,}25 = 0{,}90\).
+          </li>
+        </ul>
+        <p>\[ P(X = 2 \mid X \geq 1) = \frac{0{,}40}{0{,}90} = \frac{4}{9} \approx 0{,}4444 \]</p>
+        <p>
+          En el gráfico de bastones se ve qué hace la condición: el bastón del 0 queda afuera y los otros
+          tres forman el &ldquo;universo nuevo&rdquo;, que pesa 0,90. La pregunta es qué parte de ese
+          0,90 es el bastón del 2:
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej2-b">
+          <svg viewBox="0 0 620 290" role="img" aria-label="Inciso b: bastones de f(x) con el de x = 0 tachado porque queda afuera; los de 1, 2 y 3 forman el universo nuevo X ≥ 1, que suma 0,90, y el de 2, resaltado, vale 0,40">
+  <line class="eje" x1="50" y1="215" x2="590" y2="215"/>
+  <line class="eje" x1="50" y1="215" x2="50" y2="30"/>
+  <line class="guia" x1="50" y1="175" x2="580" y2="175"/>
+  <text class="rotulo" x="42" y="179" text-anchor="end">0,1</text>
+  <line class="guia" x1="50" y1="135" x2="580" y2="135"/>
+  <text class="rotulo" x="42" y="139" text-anchor="end">0,2</text>
+  <line class="guia" x1="50" y1="95" x2="580" y2="95"/>
+  <text class="rotulo" x="42" y="99" text-anchor="end">0,3</text>
+  <line class="guia" x1="50" y1="55" x2="580" y2="55"/>
+  <text class="rotulo" x="42" y="59" text-anchor="end">0,4</text>
+  <text class="rotulo" x="42" y="30" text-anchor="end">f(x)</text>
+  <line class="eje" x1="110" y1="215" x2="110" y2="221"/>
+  <text class="rotulo" x="110" y="236" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="236" text-anchor="middle">1</text>
+  <line class="eje" x1="370" y1="215" x2="370" y2="221"/>
+  <text class="rotulo" x="370" y="236" text-anchor="middle">2</text>
+  <line class="eje" x1="500" y1="215" x2="500" y2="221"/>
+  <text class="rotulo" x="500" y="236" text-anchor="middle">3</text>
+  <text class="rotulo" x="590" y="236" text-anchor="middle">x</text>
+  <line class="guia" style="stroke-width:3" x1="110" y1="215" x2="110" y2="175"/>
+  <text class="rotulo" x="110" y="166.5" text-anchor="middle">0,10 (afuera)</text>
+  <line class="corte" style="stroke-width:6" x1="240" y1="215" x2="240" y2="115"/>
+  <text class="valor" x="240" y="106.5" text-anchor="middle">0,25</text>
+  <line class="corte" style="stroke:var(--practica);stroke-width:8" x1="370" y1="215" x2="370" y2="55"/>
+  <text class="valor" x="370" y="46.5" text-anchor="middle">0,40</text>
+  <line class="corte" style="stroke-width:6" x1="500" y1="215" x2="500" y2="115"/>
+  <text class="valor" x="500" y="106.5" text-anchor="middle">0,25</text>
+  <line class="flecha" x1="240" y1="256" x2="500" y2="256"/>
+  <line class="flecha" x1="240" y1="251" x2="240" y2="261"/>
+  <line class="flecha" x1="500" y1="251" x2="500" y2="261"/>
+  <text class="valor" x="370" y="278" text-anchor="middle">X ≥ 1: 0,25 + 0,40 + 0,25 = 0,90</text>
+</svg>
+          <p class="pd-pie">El 0 queda afuera; el 2 se lleva 0,40 de los 0,90 que quedan: \(0{,}40 / 0{,}90 = 0{,}4444\).</p>
+        </div>
+        <p>
+          Por eso da más que \(f(2) = 0{,}40\): al saber que hubo al menos un reintento se descarta el caso
+          &ldquo;0 reintentos&rdquo;, y el 2 pasa a ocupar una parte más grande de lo que queda.
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta b</span>
+          <p>\(P(X = 2 \mid X \geq 1) = \frac{0{,}40}{0{,}90} = \frac{4}{9} \approx 0{,}4444\).</p>
+        </div>
+
+        <span class="paso">Inciso c &mdash; Los gráficos y la altura de los saltos</span>
+        <p>
+          Discreta: solo hay probabilidad en 0, 1, 2 y 3, así que \(f\) va con <strong>bastones</strong> y
+          \(F\) con <strong>escalones</strong> (Unidad 3 &middot; Teoría, sección 2: &ldquo;El gráfico:
+          bastones&rdquo;, y sección 3: &ldquo;El gráfico: una escalera&rdquo;). Los dos se arman de cero.
+        </p>
+
+        <p><strong>Gráfico de \(f(x)\), paso 1 &mdash; Tabla de valores.</strong>
+          Es la \(f\) del inciso a:
+        </p>
+        <div class="tabla-wrap">
+          <table class="t">
+            <tr><th>\(x\)</th><th>\(f(x)\)</th><th>De dónde sale</th></tr>
+            <tr><td>0</td><td>0,10</td><td>\(F(0)\)</td></tr>
+            <tr><td>1</td><td>0,25</td><td>\(F(1) - F(0)\)</td></tr>
+            <tr><td>2</td><td>0,40</td><td>\(F(2) - F(1)\)</td></tr>
+            <tr><td>3</td><td>0,25</td><td>\(F(3) - F(2)\)</td></tr>
+          </table>
+        </div>
+
+        <p><strong>Paso 2 &mdash; Los ejes y la escala.</strong>
+          En el eje horizontal va \(x\): los enteros de 0 a 3 (no hay &ldquo;1,5 reintentos&rdquo;). En el
+          vertical va \(f(x)\): la más alta de la tabla es 0,40, así que se marca de 0,1 en 0,1 hasta 0,4.
+          Las líneas punteadas salen de esas marcas: sirven para medir la altura de cada bastón.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej2-f-ejes">
+          <svg viewBox="0 0 620 260" role="img" aria-label="Paso 2: los ejes del gráfico de f(x). Horizontal x de 0 a 3; vertical f(x) marcado en 0,1, 0,2, 0,3 y 0,4, con líneas punteadas para leer la altura">
+  <line class="eje" x1="50" y1="215" x2="590" y2="215"/>
+  <line class="eje" x1="50" y1="215" x2="50" y2="30"/>
+  <line class="guia" x1="50" y1="175" x2="580" y2="175"/>
+  <text class="rotulo" x="42" y="179" text-anchor="end">0,1</text>
+  <line class="guia" x1="50" y1="135" x2="580" y2="135"/>
+  <text class="rotulo" x="42" y="139" text-anchor="end">0,2</text>
+  <line class="guia" x1="50" y1="95" x2="580" y2="95"/>
+  <text class="rotulo" x="42" y="99" text-anchor="end">0,3</text>
+  <line class="guia" x1="50" y1="55" x2="580" y2="55"/>
+  <text class="rotulo" x="42" y="59" text-anchor="end">0,4</text>
+  <text class="rotulo" x="42" y="30" text-anchor="end">f(x)</text>
+  <line class="eje" x1="110" y1="215" x2="110" y2="221"/>
+  <text class="rotulo" x="110" y="236" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="236" text-anchor="middle">1</text>
+  <line class="eje" x1="370" y1="215" x2="370" y2="221"/>
+  <text class="rotulo" x="370" y="236" text-anchor="middle">2</text>
+  <line class="eje" x1="500" y1="215" x2="500" y2="221"/>
+  <text class="rotulo" x="500" y="236" text-anchor="middle">3</text>
+  <text class="rotulo" x="590" y="236" text-anchor="middle">x</text>
+</svg>
+        </div>
+
+        <p><strong>Paso 3 &mdash; Los bastones.</strong>
+          Sobre cada \(x\) se levanta una línea vertical desde el eje hasta la altura \(f(x)\) de la tabla,
+          y se escribe el valor arriba. Por ejemplo, en \(x = 1\) sube hasta 0,25: a mitad de camino entre
+          las punteadas de 0,2 y 0,3; en \(x = 2\) llega justo a la de 0,4. Entre bastones no se dibuja
+          nada, porque \(X\) no toma valores intermedios.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej2-f">
+          <svg viewBox="0 0 620 260" role="img" aria-label="Gráfico de bastones de f(x): alturas 0,10; 0,25; 0,40 y 0,25 en x = 0, 1, 2 y 3">
+  <line class="eje" x1="50" y1="215" x2="590" y2="215"/>
+  <line class="eje" x1="50" y1="215" x2="50" y2="30"/>
+  <line class="guia" x1="50" y1="175" x2="580" y2="175"/>
+  <text class="rotulo" x="42" y="179" text-anchor="end">0,1</text>
+  <line class="guia" x1="50" y1="135" x2="580" y2="135"/>
+  <text class="rotulo" x="42" y="139" text-anchor="end">0,2</text>
+  <line class="guia" x1="50" y1="95" x2="580" y2="95"/>
+  <text class="rotulo" x="42" y="99" text-anchor="end">0,3</text>
+  <line class="guia" x1="50" y1="55" x2="580" y2="55"/>
+  <text class="rotulo" x="42" y="59" text-anchor="end">0,4</text>
+  <text class="rotulo" x="42" y="30" text-anchor="end">f(x)</text>
+  <line class="eje" x1="110" y1="215" x2="110" y2="221"/>
+  <text class="rotulo" x="110" y="236" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="236" text-anchor="middle">1</text>
+  <line class="eje" x1="370" y1="215" x2="370" y2="221"/>
+  <text class="rotulo" x="370" y="236" text-anchor="middle">2</text>
+  <line class="eje" x1="500" y1="215" x2="500" y2="221"/>
+  <text class="rotulo" x="500" y="236" text-anchor="middle">3</text>
+  <text class="rotulo" x="590" y="236" text-anchor="middle">x</text>
+  <line class="corte" style="stroke-width:6" x1="110" y1="215" x2="110" y2="175"/>
+  <line class="corte" style="stroke-width:6" x1="240" y1="215" x2="240" y2="115"/>
+  <line class="corte" style="stroke-width:6" x1="370" y1="215" x2="370" y2="55"/>
+  <line class="corte" style="stroke-width:6" x1="500" y1="215" x2="500" y2="115"/>
+  <text class="valor" x="110" y="166.5" text-anchor="middle">0,10</text>
+  <text class="valor" x="240" y="106.5" text-anchor="middle">0,25</text>
+  <text class="valor" x="370" y="46.5" text-anchor="middle">0,40</text>
+  <text class="valor" x="500" y="106.5" text-anchor="middle">0,25</text>
+</svg>
+          <p class="pd-pie">Un bastón por cada valor de \(X\); las alturas suman 1.</p>
+        </div>
+
+        <p><strong>Gráfico de \(F(x)\), paso 1 &mdash; Tabla de valores.</strong>
+          Es la tabla del enunciado con el casillero completado en el inciso a:
+        </p>
+        <div class="tabla-wrap">
+          <table class="t">
+            <tr><th>\(x\)</th><th>\(F(x)\)</th><th>De dónde sale</th><th>Qué significa</th></tr>
+            <tr><td>0</td><td>0,10</td><td>dato del enunciado</td><td>a lo sumo 0 reintentos</td></tr>
+            <tr><td>1</td><td>0,35</td><td>dato del enunciado</td><td>a lo sumo 1</td></tr>
+            <tr><td>2</td><td>0,75</td><td>dato del enunciado</td><td>a lo sumo 2</td></tr>
+            <tr><td>3</td><td>1</td><td>completado en a (último valor)</td><td>a lo sumo 3: seguro</td></tr>
+          </table>
+        </div>
+
+        <p><strong>Paso 2 &mdash; Los ejes y la escala.</strong>
+          En el horizontal va \(x\), de 0 a 3, con lugar a los dos lados: \(F\) está definida para
+          cualquier número real. En el vertical va \(F(x)\), de 0 a 1, porque es una probabilidad
+          acumulada. La punteada en altura 1 es el techo: \(F\) nunca lo pasa.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej2-F-ejes">
+          <svg viewBox="0 0 620 260" role="img" aria-label="Paso 2: los ejes del gráfico de F(x). Horizontal x de 0 a 3; vertical F(x) hasta 1, con una línea punteada en altura 1">
+  <line class="eje" x1="30" y1="215" x2="600" y2="215"/>
+  <line class="eje" x1="60" y1="222" x2="60" y2="30"/>
+  <line class="guia" x1="60" y1="45" x2="590" y2="45"/>
+  <text class="rotulo" x="52" y="49" text-anchor="end">1</text>
+  <text class="rotulo" x="68" y="34">F(x)</text>
+  <line class="eje" x1="130" y1="215" x2="130" y2="221"/>
+  <text class="rotulo" x="130" y="238" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="238" text-anchor="middle">1</text>
+  <line class="eje" x1="350" y1="215" x2="350" y2="221"/>
+  <text class="rotulo" x="350" y="238" text-anchor="middle">2</text>
+  <line class="eje" x1="460" y1="215" x2="460" y2="221"/>
+  <text class="rotulo" x="460" y="238" text-anchor="middle">3</text>
+  <text class="rotulo" x="605" y="238" text-anchor="middle">x</text>
+</svg>
+        </div>
+
+        <p><strong>Paso 3 &mdash; Los tramos.</strong>
+          Cada fila de la tabla vale desde su \(x\) hasta justo antes del siguiente, y se dibuja como una
+          raya horizontal a esa altura: de 0 hasta antes de 1, \(F = 0{,}10\); de 1 hasta antes de 2,
+          0,35; de 2 hasta antes de 3, 0,75. A la izquierda de 0, \(F = 0\) (la raya va sobre el eje);
+          desde 3 en adelante, \(F = 1\) (la raya va sobre la punteada).
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej2-F-tramos">
+          <svg viewBox="0 0 620 260" role="img" aria-label="Paso 3: los tramos horizontales de F(x): 0 antes de 0, luego 0,10; 0,35; 0,75 y 1 desde x = 3">
+  <line class="eje" x1="30" y1="215" x2="600" y2="215"/>
+  <line class="eje" x1="60" y1="222" x2="60" y2="30"/>
+  <line class="guia" x1="60" y1="45" x2="590" y2="45"/>
+  <text class="rotulo" x="52" y="49" text-anchor="end">1</text>
+  <text class="rotulo" x="68" y="34">F(x)</text>
+  <line class="eje" x1="130" y1="215" x2="130" y2="221"/>
+  <text class="rotulo" x="130" y="238" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="238" text-anchor="middle">1</text>
+  <line class="eje" x1="350" y1="215" x2="350" y2="221"/>
+  <text class="rotulo" x="350" y="238" text-anchor="middle">2</text>
+  <line class="eje" x1="460" y1="215" x2="460" y2="221"/>
+  <text class="rotulo" x="460" y="238" text-anchor="middle">3</text>
+  <text class="rotulo" x="605" y="238" text-anchor="middle">x</text>
+  <line class="corte" style="stroke-width:3" x1="30" y1="215" x2="130" y2="215"/>
+  <line class="corte" style="stroke-width:3" x1="130" y1="198" x2="240" y2="198"/>
+  <line class="corte" style="stroke-width:3" x1="240" y1="155.5" x2="350" y2="155.5"/>
+  <line class="corte" style="stroke-width:3" x1="350" y1="87.5" x2="460" y2="87.5"/>
+  <line class="corte" style="stroke-width:3" x1="460" y1="45" x2="590" y2="45"/>
+  <text class="valor" x="185" y="189.5" text-anchor="middle">0,10</text>
+  <text class="valor" x="295" y="147" text-anchor="middle">0,35</text>
+  <text class="valor" x="405" y="79" text-anchor="middle">0,75</text>
+</svg>
+        </div>
+
+        <p><strong>Paso 4 &mdash; Los puntos de cada salto.</strong>
+          En cada valor de \(X\) la escalera salta. Con punto <strong>lleno</strong> se marca la altura que
+          \(F\) toma justo en ese \(x\): la de arriba, porque \(F(x) = P(X \leq x)\) incluye al propio \(x\).
+          Con punto <strong>vacío</strong>, la que deja atrás. Por ejemplo, en \(x = 2\): vacío en 0,35 y
+          lleno en 0,75.
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej2-F">
+          <svg viewBox="0 0 620 260" role="img" aria-label="Gráfico en escalera de F(x): 0 antes de 0, luego 0,10; 0,35; 0,75 y 1 desde x = 3, con punto lleno arriba y vacío abajo en cada salto">
+  <line class="eje" x1="30" y1="215" x2="600" y2="215"/>
+  <line class="eje" x1="60" y1="222" x2="60" y2="30"/>
+  <line class="guia" x1="60" y1="45" x2="590" y2="45"/>
+  <text class="rotulo" x="52" y="49" text-anchor="end">1</text>
+  <text class="rotulo" x="68" y="34">F(x)</text>
+  <line class="eje" x1="130" y1="215" x2="130" y2="221"/>
+  <text class="rotulo" x="130" y="238" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="238" text-anchor="middle">1</text>
+  <line class="eje" x1="350" y1="215" x2="350" y2="221"/>
+  <text class="rotulo" x="350" y="238" text-anchor="middle">2</text>
+  <line class="eje" x1="460" y1="215" x2="460" y2="221"/>
+  <text class="rotulo" x="460" y="238" text-anchor="middle">3</text>
+  <text class="rotulo" x="605" y="238" text-anchor="middle">x</text>
+  <line class="corte" style="stroke-width:3" x1="30" y1="215" x2="130" y2="215"/>
+  <line class="corte" style="stroke-width:3" x1="130" y1="198" x2="240" y2="198"/>
+  <line class="corte" style="stroke-width:3" x1="240" y1="155.5" x2="350" y2="155.5"/>
+  <line class="corte" style="stroke-width:3" x1="350" y1="87.5" x2="460" y2="87.5"/>
+  <line class="corte" style="stroke-width:3" x1="460" y1="45" x2="590" y2="45"/>
+  <text class="valor" x="185" y="189.5" text-anchor="middle">0,10</text>
+  <text class="valor" x="295" y="147" text-anchor="middle">0,35</text>
+  <text class="valor" x="405" y="79" text-anchor="middle">0,75</text>
+  <circle class="campana" style="stroke-width:2" cx="130" cy="215" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="240" cy="198" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="350" cy="155.5" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="460" cy="87.5" r="4"/>
+  <circle class="punto" cx="130" cy="198" r="4.5"/>
+  <circle class="punto" cx="240" cy="155.5" r="4.5"/>
+  <circle class="punto" cx="350" cy="87.5" r="4.5"/>
+  <circle class="punto" cx="460" cy="45" r="4.5"/>
+</svg>
+          <p class="pd-pie">Punto lleno: el valor que toma \(F\); punto vacío: el valor que deja atrás al saltar.</p>
+        </div>
+
+        <p><strong>Paso 5 &mdash; La altura de cada salto.</strong>
+          Lo que pide explicar el inciso: cuánto sube la escalera en cada valor. Se mide del punto vacío
+          al lleno, o sea, el escalón nuevo menos el anterior: \(F(x) - F(x - 1)\). Esa resta es justo la
+          que hizo falta en el inciso a para sacar \(f\), así que <strong>cada salto mide \(f(x)\)</strong>:
+        </p>
+        <div class="pd-grafico" data-g="f1125-ej2-F-saltos">
+          <svg viewBox="0 0 620 260" role="img" aria-label="Paso 5: la escalera con la altura de cada salto marcada: 0,10 en x = 0, 0,25 en x = 1, 0,40 en x = 2 y 0,25 en x = 3, que son los valores de f(x)">
+  <line class="eje" x1="30" y1="215" x2="600" y2="215"/>
+  <line class="eje" x1="60" y1="222" x2="60" y2="30"/>
+  <line class="guia" x1="60" y1="45" x2="590" y2="45"/>
+  <text class="rotulo" x="52" y="49" text-anchor="end">1</text>
+  <text class="rotulo" x="68" y="34">F(x)</text>
+  <line class="eje" x1="130" y1="215" x2="130" y2="221"/>
+  <text class="rotulo" x="130" y="238" text-anchor="middle">0</text>
+  <line class="eje" x1="240" y1="215" x2="240" y2="221"/>
+  <text class="rotulo" x="240" y="238" text-anchor="middle">1</text>
+  <line class="eje" x1="350" y1="215" x2="350" y2="221"/>
+  <text class="rotulo" x="350" y="238" text-anchor="middle">2</text>
+  <line class="eje" x1="460" y1="215" x2="460" y2="221"/>
+  <text class="rotulo" x="460" y="238" text-anchor="middle">3</text>
+  <text class="rotulo" x="605" y="238" text-anchor="middle">x</text>
+  <line class="corte" style="stroke-width:3" x1="30" y1="215" x2="130" y2="215"/>
+  <line class="corte" style="stroke-width:3" x1="130" y1="198" x2="240" y2="198"/>
+  <line class="corte" style="stroke-width:3" x1="240" y1="155.5" x2="350" y2="155.5"/>
+  <line class="corte" style="stroke-width:3" x1="350" y1="87.5" x2="460" y2="87.5"/>
+  <line class="corte" style="stroke-width:3" x1="460" y1="45" x2="590" y2="45"/>
+  <text class="valor" x="185" y="189.5" text-anchor="middle">0,10</text>
+  <text class="valor" x="295" y="147" text-anchor="middle">0,35</text>
+  <text class="valor" x="405" y="79" text-anchor="middle">0,75</text>
+  <line class="guia" style="stroke:var(--practica)" x1="130" y1="215" x2="130" y2="198"/>
+  <text class="rotulo" x="140" y="211" text-anchor="start">f(0) = 0,10</text>
+  <line class="guia" style="stroke:var(--practica)" x1="240" y1="198" x2="240" y2="155.5"/>
+  <text class="rotulo" x="250" y="181.25" text-anchor="start">f(1) = 0,25</text>
+  <line class="guia" style="stroke:var(--practica)" x1="350" y1="155.5" x2="350" y2="87.5"/>
+  <text class="rotulo" x="360" y="126" text-anchor="start">f(2) = 0,40</text>
+  <line class="guia" style="stroke:var(--practica)" x1="460" y1="87.5" x2="460" y2="45"/>
+  <text class="rotulo" x="470" y="70.75" text-anchor="start">f(3) = 0,25</text>
+  <circle class="campana" style="stroke-width:2" cx="130" cy="215" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="240" cy="198" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="350" cy="155.5" r="4"/>
+  <circle class="campana" style="stroke-width:2" cx="460" cy="87.5" r="4"/>
+  <circle class="punto" cx="130" cy="198" r="4.5"/>
+  <circle class="punto" cx="240" cy="155.5" r="4.5"/>
+  <circle class="punto" cx="350" cy="87.5" r="4.5"/>
+  <circle class="punto" cx="460" cy="45" r="4.5"/>
+</svg>
+          <p class="pd-pie">Saltos de 0,10; 0,25; 0,40 y 0,25: las alturas de los bastones de \(f\).</p>
+        </div>
+        <ul>
+          <li>Salto en 0: \(0{,}10 - 0 = 0{,}10 = f(0)\).</li>
+          <li>Salto en 1: \(0{,}35 - 0{,}10 = 0{,}25 = f(1)\).</li>
+          <li>Salto en 2: \(0{,}75 - 0{,}35 = 0{,}40 = f(2)\), el más grande, donde está el bastón más alto.</li>
+          <li>Salto en 3: \(1 - 0{,}75 = 0{,}25 = f(3)\).</li>
+        </ul>
+        <p>
+          Entre dos valores \(f = 0\) (no hay probabilidad), y por eso ahí \(F\) es plana. Como los saltos
+          son las \(f\), sumados dan 1: la escalera arranca en 0 y termina en 1. Los dos gráficos cuentan lo
+          mismo: el de bastones muestra cada probabilidad por separado; la escalera, lo acumulado.
+        </p>
+        <div class="caja caja-resp">
+          <span class="caja-tit">Respuesta c</span>
+          <p>\(f\): cuatro bastones (0,10; 0,25; 0,40; 0,25). \(F\): escalera de 0 a 1, plana entre valores; la altura de cada salto es \(F(x) - F(x - 1) = f(x)\).</p>
+        </div>
+
+        <h4>Parecido en la guía</h4>
+        <p>
+          Unidad 3, Práctica, Ejercicio 6 (<em>Leer la acumulada</em>): sacar \(f\) como el salto de \(F\).
+          Final 25/02/2026, Ejercicio 2: los mismos dos gráficos, pero desde \(f\).
+        </p>
+
+        <div class="caja caja-ojo">
+          <span class="caja-tit">Las trampas de este ejercicio</span>
+          <ul>
+            <li><strong>Tomar los valores de \(F\) como si fueran \(f\):</strong> sumarían \(0{,}10 + 0{,}35 + 0{,}75 + 1 = 2{,}2\), que no puede ser.</li>
+            <li><strong>Olvidar \(f(0) = F(0)\):</strong> el primer valor no se resta con nada.</li>
+            <li><strong>Contestar 0,40 en el b:</strong> es \(P(X = 2)\) sin la condición; falta dividir por \(P(X \geq 1) = 0{,}90\).</li>
+            <li><strong>Unir los escalones con rayas verticales o hacer rampas:</strong> es discreta; el salto se marca con los dos puntos.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>

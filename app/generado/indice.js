@@ -341,6 +341,15 @@ window.Apuntes.registrarIndice({
         "detalle": "4 ejercicios \u00b7 100 puntos \u00b7 resuelto",
         "temas": "Densidad continua \u00b7 Normal \u00b7 Inferencia \u00b7 Descriptiva \u00b7 Bayes",
         "tipo": "final"
+      },
+      {
+        "id": "2026-11-25-final",
+        "archivo": "examenes/pye-2026-11-25-final.js",
+        "titulo": "Final Regulares",
+        "fecha": "25/11/2026",
+        "detalle": "5 ejercicios \u00b7 100 puntos \u00b7 resuelto",
+        "temas": "Conteo \u00b7 Variable discreta \u00b7 Probabilidad total y Bayes \u00b7 Normal e inferencia \u00b7 Descriptiva",
+        "tipo": "final"
       }
     ],
     "pyl": [

@@ -111,7 +111,11 @@ rioplatense con voseo) y **mantenedor** del campus (código, contenido, commits)
   guías resueltas) y el Primer Parcial 2025 resuelto, y el 20/11/2026 la U9 (Prueba de hipótesis,
   Tema 9: teoría, guía resuelta y la PH de los finales 26/11/2025 y 10/12/2025); falta el banco de
   autoevaluación de U1 a U3 y U9. La guía de estudio del final (con casillas) está en
-  `SISTEMAS 3\PYE\Plan del final de PyE.html`, fuera del repo. En Parciales están la primera parte del 4/11
+  `SISTEMAS 3\PYE\Plan del final de PyE.html`, fuera del repo. **Rinde el final el 9/12/2026**
+  (2 h por día y un finde; plan por sesiones dado en el chat el 30/11: Normal, Bayes, densidad,
+  conjunta, IC + PH, simulacros). Va a pasar el final del 25/11/2026: cargarlo resuelto con el
+  formato de la hoja. Apuntes de un compañero (temas 1 a 6, integradores, demostraciones) en
+  `SISTEMAS 3\PYE\Final Prob - Teoria.md` y `Final Prob - Practica.md`, fuera del repo. En Parciales están la primera parte del 4/11
   resuelta y en Práctica un recuperatorio probable de 21 preguntas (diapositivas de Estimación
   parte 1 y 2). Cargada la U8 (teoría,
   guía resuelta, Tercer Parcial 2025, uno probable y banco `u8`). Fran arranca de cero: explicar

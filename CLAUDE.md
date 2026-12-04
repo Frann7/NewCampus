@@ -115,7 +115,10 @@ rioplatense con voseo) y **mantenedor** del campus (código, contenido, commits)
   (2 h por día y un finde; plan por sesiones dado en el chat el 30/11: Normal, Bayes, densidad,
   conjunta, IC + PH, simulacros; en `SISTEMAS 3\PYE\Plan al 9-12 de PyE.html`, ajustado con el
   final del 25/11/2026, que ya está cargado resuelto: 5 ejercicios, con conteo, discreta desde F,
-  probabilidad total al revés, Normal + IC + PH y diagrama de caja). Apuntes de un compañero (temas 1 a 6, integradores, demostraciones) en
+  probabilidad total al revés, Normal + IC + PH y diagrama de caja). El 3/12 se pasó a un plan de
+  contingencia de 5 días (vie 4 a mar 8): la teoría del resumen del compa, clonado en
+  `Desktop\Licenciatura-en-Sistemas` y abierto en Obsidian, y los finales del campus; el campus no
+  se reescribe. Apuntes de un compañero (temas 1 a 6, integradores, demostraciones) en
   `SISTEMAS 3\PYE\Final Prob - Teoria.md` y `Final Prob - Practica.md`, fuera del repo. En Parciales están la primera parte del 4/11
   resuelta y en Práctica un recuperatorio probable de 21 preguntas (diapositivas de Estimación
   parte 1 y 2). Cargada la U8 (teoría,
